@@ -1,0 +1,829 @@
+{
+  "generated_utc": "2026-10-20T03:20:32.745918+00:00",
+  "task": "Bounded local source-location and raw-date-header evidence; read-only sources, only this JSON written.",
+  "original_files": [
+    {
+      "file": "Mô tả web Start up.docx",
+      "absolute_path": "/home/duckcy/work/startup/Mô tả web Start up.docx",
+      "bytes": 3668292,
+      "sha256": "d7bddb8456349f78bc87f8ef57aa7f65d28241deeac3b03812e614151e7e41ee",
+      "matches_prior_manifest_bytes_and_sha256": true
+    },
+    {
+      "file": "BIEU THUE XNK 2026.04.05.xlsx",
+      "absolute_path": "/home/duckcy/work/startup/BIEU THUE XNK 2026.04.05.xlsx",
+      "bytes": 32271537,
+      "sha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f",
+      "matches_prior_manifest_bytes_and_sha256": true
+    },
+    {
+      "file": "Chu giai HS 2022 Toan tap (HQKV8).pdf",
+      "absolute_path": "/home/duckcy/work/startup/Chu giai HS 2022 Toan tap (HQKV8).pdf",
+      "bytes": 24128370,
+      "sha256": "3bd486891891a0095bee18bfe12257cffc8007e56cf6aa836e2e95a0047192b5",
+      "matches_prior_manifest_bytes_and_sha256": true
+    }
+  ],
+  "extracted_DOCX_locations": {
+    "extracted_file": {
+      "file": "requirements-extracted.txt",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/requirements-extracted.txt",
+      "bytes": 3311,
+      "sha256": "20c2d1269c49a00a86e44b76074de731a5e5696312dd3b4eb99ccea605c543bf"
+    },
+    "locator_scheme": "DOCX-Lnnn is the 1-based line of requirements-extracted.txt, not a Word page or raw XML paragraph index. docx_member + xml_paragraph_index_1_based locates original nonempty paragraph.",
+    "original_total_XML_paragraphs": 41,
+    "original_nonempty_text_paragraphs": 24,
+    "extracted_line_count": 24,
+    "all24_exactly_match": true,
+    "lines": [
+      {
+        "source_ref": "DOCX-L001",
+        "extracted_line_1_based": 1,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 1,
+        "raw_text": "Chú giải HS code 202: Chu giai HS 2022 Toan tap (HQKV8).pdf",
+        "extracted_text": "Chú giải HS code 202: Chu giai HS 2022 Toan tap (HQKV8).pdf",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L002",
+        "extracted_line_1_based": 2,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 2,
+        "raw_text": "Chú giải SEN: (gửi file sau)",
+        "extracted_text": "Chú giải SEN: (gửi file sau)",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L003",
+        "extracted_line_1_based": 3,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 3,
+        "raw_text": "→ Đây là 2 bộ cơ sở dữ liệu để giải thích mã HS code cùng 1 số thông tin khi trả kết quả ",
+        "extracted_text": "→ Đây là 2 bộ cơ sở dữ liệu để giải thích mã HS code cùng 1 số thông tin khi trả kết quả ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L004",
+        "extracted_line_1_based": 4,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 4,
+        "raw_text": "Biểu thuế xuất nhập khẩu 2026: BIEU THUE XNK 2026.04.05.xlsx",
+        "extracted_text": "Biểu thuế xuất nhập khẩu 2026: BIEU THUE XNK 2026.04.05.xlsx",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L005",
+        "extracted_line_1_based": 5,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 5,
+        "raw_text": "→ Đây là cơ sở dữ liệu để đưa ra kết quả chính",
+        "extracted_text": "→ Đây là cơ sở dữ liệu để đưa ra kết quả chính",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L006",
+        "extracted_line_1_based": 6,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 6,
+        "raw_text": "Giao diện tra cứu:",
+        "extracted_text": "Giao diện tra cứu:",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L007",
+        "extracted_line_1_based": 7,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 10,
+        "raw_text": "Tính năng 1: Lưu lịch sử tra cứu và tạo phiên tra cứu mới, xóa phiên tra cứu cũ",
+        "extracted_text": "Tính năng 1: Lưu lịch sử tra cứu và tạo phiên tra cứu mới, xóa phiên tra cứu cũ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L008",
+        "extracted_line_1_based": 8,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 15,
+        "raw_text": "Tính năng 2: Nhập mô tả hàng hóa hoặc nhập mã HS code để tra cứu thông tin",
+        "extracted_text": "Tính năng 2: Nhập mô tả hàng hóa hoặc nhập mã HS code để tra cứu thông tin",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L009",
+        "extracted_line_1_based": 9,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 16,
+        "raw_text": "Note: Nhập mô tả hàng hóa thì sẽ hiện ra HS code kèm thông tin liên quan còn nhập mã HS code thì ra thông tin của mã HS code đấy luôn. Tức là đối với 1 mã HS code sẽ có mô tả hàng hóa của loại hàng đấy, nhưng khi làm ngược lại nhập mô tả thì chưa chắc người dùng đã nhập đầy đủ, chính xác mô tả loại hàng đấy của mã HS code đấy nên khi nhập càng ít mô tả hàng thì sẽ đề xuất ra các khả năng mã HS code có thể đúng kèm theo thông tin của các mã HS đấy. Còn khi nhập mã HS code thì chỉ cần đưa ra thông tin của mã HS đấy thôi",
+        "extracted_text": "Note: Nhập mô tả hàng hóa thì sẽ hiện ra HS code kèm thông tin liên quan còn nhập mã HS code thì ra thông tin của mã HS code đấy luôn. Tức là đối với 1 mã HS code sẽ có mô tả hàng hóa của loại hàng đấy, nhưng khi làm ngược lại nhập mô tả thì chưa chắc người dùng đã nhập đầy đủ, chính xác mô tả loại hàng đấy của mã HS code đấy nên khi nhập càng ít mô tả hàng thì sẽ đề xuất ra các khả năng mã HS code có thể đúng kèm theo thông tin của các mã HS đấy. Còn khi nhập mã HS code thì chỉ cần đưa ra thông tin của mã HS đấy thôi",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L010",
+        "extracted_line_1_based": 10,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 17,
+        "raw_text": "Nhập mô tả hàng sẽ ra 3 trường thông tin, tạm thời làm 2 trường thông tin đầu trước đã",
+        "extracted_text": "Nhập mô tả hàng sẽ ra 3 trường thông tin, tạm thời làm 2 trường thông tin đầu trước đã",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L011",
+        "extracted_line_1_based": 11,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 18,
+        "raw_text": "Thay đổi mô tả hàng thành: Vải dệt thoi, thành phần 65% xơ staple polyester đã nhuộm, định lượng 180g/m2  (mô tả trên web cũ đang bị sai) ",
+        "extracted_text": "Thay đổi mô tả hàng thành: Vải dệt thoi, thành phần 65% xơ staple polyester đã nhuộm, định lượng 180g/m2  (mô tả trên web cũ đang bị sai) ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L012",
+        "extracted_line_1_based": 12,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 19,
+        "raw_text": "Trường thông tin 1:",
+        "extracted_text": "Trường thông tin 1:",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L013",
+        "extracted_line_1_based": 13,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 21,
+        "raw_text": "Mã HS code: 5514.23.00 kèm theo % trùng khớp giữa mô tả hàng mà người dùng nhập so với mô tả chuẩn của mã HS code đã đề xuất",
+        "extracted_text": "Mã HS code: 5514.23.00 kèm theo % trùng khớp giữa mô tả hàng mà người dùng nhập so với mô tả chuẩn của mã HS code đã đề xuất",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L014",
+        "extracted_line_1_based": 14,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 22,
+        "raw_text": "Nội dung mô tả hàng của mã HS code 5514.23.00: “Vải dệt thoi bằng xơ….” trong chú giải HS → cái chữ màu xanh là mô tả chung của nhóm 5514 + đặc điểm của nhóm 5514.23 thì sẽ ra mô tả hàng của HS code này, nói tóm lại trong các file có thông tin gì của mã HS code này thì sẽ tổng hợp hết vào đây, cái này giống như khái niệm của mã HS",
+        "extracted_text": "Nội dung mô tả hàng của mã HS code 5514.23.00: “Vải dệt thoi bằng xơ….” trong chú giải HS → cái chữ màu xanh là mô tả chung của nhóm 5514 + đặc điểm của nhóm 5514.23 thì sẽ ra mô tả hàng của HS code này, nói tóm lại trong các file có thông tin gì của mã HS code này thì sẽ tổng hợp hết vào đây, cái này giống như khái niệm của mã HS",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L015",
+        "extracted_line_1_based": 15,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 24,
+        "raw_text": "Đơn vị tính: kg/m/m2. Trong biểu thuế có",
+        "extracted_text": "Đơn vị tính: kg/m/m2. Trong biểu thuế có",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L016",
+        "extracted_line_1_based": 16,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 26,
+        "raw_text": "Giải thích tại sao mã này lại phù hợp, tại sao web lại đề xuất mã này dựa theo mô tả hàng hóa của người dùng nhập (cái phần chữ khung màu vàng ấy)",
+        "extracted_text": "Giải thích tại sao mã này lại phù hợp, tại sao web lại đề xuất mã này dựa theo mô tả hàng hóa của người dùng nhập (cái phần chữ khung màu vàng ấy)",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L017",
+        "extracted_line_1_based": 17,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 28,
+        "raw_text": "Trường thông tin 2: ",
+        "extracted_text": "Trường thông tin 2: ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L018",
+        "extracted_line_1_based": 18,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 29,
+        "raw_text": "Trường thông tin này chỉ liên quan đến biểu thuế thôi BIEU THUE XNK 2026.04.05.xlsx ",
+        "extracted_text": "Trường thông tin này chỉ liên quan đến biểu thuế thôi BIEU THUE XNK 2026.04.05.xlsx ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L019",
+        "extracted_line_1_based": 19,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 30,
+        "raw_text": "Các mức thuế đối với mã HS code đấy",
+        "extracted_text": "Các mức thuế đối với mã HS code đấy",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L020",
+        "extracted_line_1_based": 20,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 31,
+        "raw_text": "Đây là giao diện kết quả của web",
+        "extracted_text": "Đây là giao diện kết quả của web",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L021",
+        "extracted_line_1_based": 21,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 33,
+        "raw_text": "Đây là dữ liệu của biểu thuế, tương ứng với mã HS 56142300, các cột màu nâu và cam là các mức thuế %, lấy hết mức thuế từ cột 1 đến cột 33 trong biểu thuế (Thuế BV MT)  nhé, trước chỉ làm đến cột 21 thôi. ",
+        "extracted_text": "Đây là dữ liệu của biểu thuế, tương ứng với mã HS 56142300, các cột màu nâu và cam là các mức thuế %, lấy hết mức thuế từ cột 1 đến cột 33 trong biểu thuế (Thuế BV MT)  nhé, trước chỉ làm đến cột 21 thôi. ",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L022",
+        "extracted_line_1_based": 22,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 36,
+        "raw_text": "Căn cứ pháp lý",
+        "extracted_text": "Căn cứ pháp lý",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L023",
+        "extracted_line_1_based": 23,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 37,
+        "raw_text": "Đây là giao diện kết quả của web",
+        "extracted_text": "Đây là giao diện kết quả của web",
+        "exact_text_match_including_trailing_spaces": true
+      },
+      {
+        "source_ref": "DOCX-L024",
+        "extracted_line_1_based": 24,
+        "docx_member": "word/document.xml",
+        "xml_paragraph_index_1_based": 39,
+        "raw_text": "Trong file biểu thuế, từ trang tính PL1 đến hết, có câu “Kèm theo nghị định số 174/….”, thì căn cứ pháp lý sẽ là Nghị định 174/… - Danh mục hàng hóa, dịch vụ… (tên của cái trang tính đấy) - Chương 55 (vì 2 số đầu của mã HS code 55142300 là số 55 tức là thuộc chương 55)",
+        "extracted_text": "Trong file biểu thuế, từ trang tính PL1 đến hết, có câu “Kèm theo nghị định số 174/….”, thì căn cứ pháp lý sẽ là Nghị định 174/… - Danh mục hàng hóa, dịch vụ… (tên của cái trang tính đấy) - Chương 55 (vì 2 số đầu của mã HS code 55142300 là số 55 tức là thuộc chương 55)",
+        "exact_text_match_including_trailing_spaces": true
+      }
+    ],
+    "limits": "w:t text concatenated in document order; paragraph formatting, drawings, positions and image content not encoded by these textual locators."
+  },
+  "embedded_images": [
+    {
+      "file": "image1.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image1.png",
+      "bytes": 54814,
+      "sha256": "416fd20296e3ee0ae4c3baab15f88de59ac9d48a0fbacd6fed939d65cb9e586a",
+      "docx_zip_member": "word/media/image1.png",
+      "embedded_bytes": 54814,
+      "embedded_sha256": "416fd20296e3ee0ae4c3baab15f88de59ac9d48a0fbacd6fed939d65cb9e586a",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image2.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image2.png",
+      "bytes": 664944,
+      "sha256": "150aa67a5ebeff41121f6ec82329010d45090a36a0b10cc0d317f41bff2cbe14",
+      "docx_zip_member": "word/media/image2.png",
+      "embedded_bytes": 664944,
+      "embedded_sha256": "150aa67a5ebeff41121f6ec82329010d45090a36a0b10cc0d317f41bff2cbe14",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image3.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image3.png",
+      "bytes": 772780,
+      "sha256": "178b68beb9d4e0f12a0ccf000040f1e5c1aaf95ce917897d8fa75e3cf6fd2b26",
+      "docx_zip_member": "word/media/image3.png",
+      "embedded_bytes": 772780,
+      "embedded_sha256": "178b68beb9d4e0f12a0ccf000040f1e5c1aaf95ce917897d8fa75e3cf6fd2b26",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image4.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image4.png",
+      "bytes": 50384,
+      "sha256": "68096d8d60ee7cdb58ce8a0e5983345ff34b1a1472d7c2f6f53b7f3da8d234d7",
+      "docx_zip_member": "word/media/image4.png",
+      "embedded_bytes": 50384,
+      "embedded_sha256": "68096d8d60ee7cdb58ce8a0e5983345ff34b1a1472d7c2f6f53b7f3da8d234d7",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image5.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image5.png",
+      "bytes": 885989,
+      "sha256": "97755d70f70907b77b90ad0dca7b33633041ac75a331c3204605002fe2f31629",
+      "docx_zip_member": "word/media/image5.png",
+      "embedded_bytes": 885989,
+      "embedded_sha256": "97755d70f70907b77b90ad0dca7b33633041ac75a331c3204605002fe2f31629",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image6.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image6.png",
+      "bytes": 673966,
+      "sha256": "5d1826b2bd2cce9f8c545633a1b8f1002a3df4ad35b8b4dc9f417348bfb2805e",
+      "docx_zip_member": "word/media/image6.png",
+      "embedded_bytes": 673966,
+      "embedded_sha256": "5d1826b2bd2cce9f8c545633a1b8f1002a3df4ad35b8b4dc9f417348bfb2805e",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image7.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image7.png",
+      "bytes": 120158,
+      "sha256": "9ffc082ed5232f82360aad90eaa21378ff164e51921344502f5e4cb8154a25b2",
+      "docx_zip_member": "word/media/image7.png",
+      "embedded_bytes": 120158,
+      "embedded_sha256": "9ffc082ed5232f82360aad90eaa21378ff164e51921344502f5e4cb8154a25b2",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image8.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image8.png",
+      "bytes": 44806,
+      "sha256": "70655e1f219de6c8edc5d47b5d38878a892acdd64dd75d06ba4e6c72ab72e7ae",
+      "docx_zip_member": "word/media/image8.png",
+      "embedded_bytes": 44806,
+      "embedded_sha256": "70655e1f219de6c8edc5d47b5d38878a892acdd64dd75d06ba4e6c72ab72e7ae",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    },
+    {
+      "file": "image9.png",
+      "absolute_path": "/home/duckcy/work/startup/output/team-agent-startup/vps-bootstrap-20261020/source-bundle/image9.png",
+      "bytes": 535308,
+      "sha256": "9bf810912396efb62e3e50c69402a84c1f19bf46ff074808e5f2d1bfbfcbcf9f",
+      "docx_zip_member": "word/media/image9.png",
+      "embedded_bytes": 535308,
+      "embedded_sha256": "9bf810912396efb62e3e50c69402a84c1f19bf46ff074808e5f2d1bfbfcbcf9f",
+      "matches_docx_embedded_bytes_exactly": true,
+      "visual_content_reviewed_in_this_task": false
+    }
+  ],
+  "workbook_date_headers": {
+    "sheet": "BT2026",
+    "zip_member": "xl/worksheets/sheet3.xml",
+    "requested_columns": [
+      "M",
+      "P",
+      "S",
+      "CC"
+    ],
+    "header_rows_inclusive": [
+      1,
+      8
+    ],
+    "cells": [
+      {
+        "cell": "M1",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "28"
+      },
+      {
+        "cell": "P1",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "5"
+      },
+      {
+        "cell": "S1",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "5"
+      },
+      {
+        "cell": "CC1",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "83"
+      },
+      {
+        "cell": "M2",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "49"
+      },
+      {
+        "cell": "P2",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "50"
+      },
+      {
+        "cell": "S2",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "50"
+      },
+      {
+        "cell": "CC2",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "85"
+      },
+      {
+        "cell": "M3",
+        "xml_type": "s",
+        "raw_xml_value": "37239",
+        "raw": "Ngày hiệu lực",
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "P3",
+        "xml_type": "s",
+        "raw_xml_value": "37239",
+        "raw": "Ngày hiệu lực",
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "S3",
+        "xml_type": "s",
+        "raw_xml_value": "37239",
+        "raw": "Ngày hiệu lực",
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "CC3",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "1029"
+      },
+      {
+        "cell": "M4",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "P4",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "S4",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "1002"
+      },
+      {
+        "cell": "CC4",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "1029"
+      },
+      {
+        "cell": "M5",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "87"
+      },
+      {
+        "cell": "P5",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "87"
+      },
+      {
+        "cell": "S5",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "87"
+      },
+      {
+        "cell": "CC5",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "87"
+      },
+      {
+        "cell": "M6",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "P6",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "731"
+      },
+      {
+        "cell": "S6",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "CC6",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "M7",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "P7",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "731"
+      },
+      {
+        "cell": "S7",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "CC7",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "212"
+      },
+      {
+        "cell": "M8",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "736"
+      },
+      {
+        "cell": "P8",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "737"
+      },
+      {
+        "cell": "S8",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "736"
+      },
+      {
+        "cell": "CC8",
+        "xml_type": "n",
+        "raw_xml_value": null,
+        "raw": null,
+        "cell_stored": true,
+        "style_id": "735"
+      }
+    ],
+    "relevant_merged_ranges": [
+      {
+        "range": "CC3:CC4",
+        "anchor": "CC3",
+        "anchor_raw": null
+      },
+      {
+        "range": "S3:S4",
+        "anchor": "S3",
+        "anchor_raw": "Ngày hiệu lực"
+      },
+      {
+        "range": "P3:P4",
+        "anchor": "P3",
+        "anchor_raw": "Ngày hiệu lực"
+      },
+      {
+        "range": "M3:M4",
+        "anchor": "M3",
+        "anchor_raw": "Ngày hiệu lực"
+      }
+    ],
+    "dateKind_recommendations": [
+      {
+        "column": "M",
+        "header_cell": "M3",
+        "header_raw": "Ngày hiệu lực",
+        "sample_date": {
+          "cell": "M8565",
+          "xml_type": "s",
+          "raw_xml_value": "85555",
+          "raw": "15/07/2023",
+          "cell_stored": true,
+          "style_id": "274"
+        },
+        "recommended_dateKind": "source_declared_effective_date",
+        "basis": "Exact source header states Ngày hiệu lực; no legal-current verification performed.",
+        "legal_current_validity_verified": false
+      },
+      {
+        "column": "P",
+        "header_cell": "P3",
+        "header_raw": "Ngày hiệu lực",
+        "sample_date": {
+          "cell": "P8565",
+          "xml_type": "s",
+          "raw_xml_value": "85555",
+          "raw": "15/07/2023",
+          "cell_stored": true,
+          "style_id": "274"
+        },
+        "recommended_dateKind": "source_declared_effective_date",
+        "basis": "Exact source header states Ngày hiệu lực; no legal-current verification performed.",
+        "legal_current_validity_verified": false
+      },
+      {
+        "column": "S",
+        "header_cell": "S3",
+        "header_raw": "Ngày hiệu lực",
+        "sample_date": {
+          "cell": "S8565",
+          "xml_type": "s",
+          "raw_xml_value": "88080",
+          "raw": "01/07/2025",
+          "cell_stored": true,
+          "style_id": "274"
+        },
+        "recommended_dateKind": "source_declared_effective_date",
+        "basis": "Exact source header states Ngày hiệu lực; no legal-current verification performed.",
+        "legal_current_validity_verified": false
+      },
+      {
+        "column": "CC",
+        "header_cell": "CC3",
+        "header_raw": null,
+        "sample_date": {
+          "cell": "CC8565",
+          "xml_type": "s",
+          "raw_xml_value": "37402",
+          "raw": "30/12/2022",
+          "cell_stored": true,
+          "style_id": "274"
+        },
+        "recommended_dateKind": "unknown",
+        "basis": "Rows1-8 have no nonempty header in this column, including merged anchor CC3:CC4; cached date text alone does not establish date semantics.",
+        "legal_current_validity_verified": false
+      }
+    ],
+    "limits": "Only requested columns/rows and sample row8565 are semantically examined here. Complete worksheet stream traversed to locate merge metadata; no other date column inferred."
+  },
+  "pdf_locations": {
+    "pdfinfo_command_argv": [
+      "pdfinfo",
+      "/home/duckcy/work/startup/Chu giai HS 2022 Toan tap (HQKV8).pdf"
+    ],
+    "pdfinfo_raw": "Author:          Un-named\nCreator:         Microsoft® Word for Microsoft 365\nProducer:        Microsoft® Word for Microsoft 365\nCreationDate:    Thu Jun 18 13:14:02 2026 +07\nModDate:         Thu Jun 18 13:14:02 2026 +07\nCustom Metadata: no\nMetadata Stream: yes\nTagged:          yes\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           2409\nEncrypted:       no\nPage size:       595.32 x 841.92 pts (A4)\nPage rot:        0\nFile size:       24128370 bytes\nOptimized:       no\nPDF version:     1.7\n",
+    "physical_page_count": 2409,
+    "checks": [
+      {
+        "command_argv": [
+          "pdftotext",
+          "-f",
+          "1207",
+          "-l",
+          "1209",
+          "-layout",
+          "/home/duckcy/work/startup/Chu giai HS 2022 Toan tap (HQKV8).pdf",
+          "-"
+        ],
+        "first_physical_page_1_based": 1207,
+        "last_physical_page_1_based": 1209,
+        "pages_extracted": 3,
+        "pages": [
+          {
+            "physical_page_1_based": 1207,
+            "printed_footer_numbers": [
+              1207
+            ],
+            "footer_matches_physical_page": true
+          },
+          {
+            "physical_page_1_based": 1208,
+            "printed_footer_numbers": [
+              1208
+            ],
+            "footer_matches_physical_page": true
+          },
+          {
+            "physical_page_1_based": 1209,
+            "printed_footer_numbers": [
+              1209
+            ],
+            "footer_matches_physical_page": true
+          }
+        ],
+        "fresh_extraction_bytes": 5332,
+        "fresh_extraction_sha256": "db82fff01523d0b0d61efd7f5385cedb535de3d63fbc2e705a214ec85d38c549",
+        "existing_artifact": "pdf-sample-1207-1209.txt",
+        "existing_artifact_bytes": 5332,
+        "exact_match_existing_artifact": true,
+        "checked_in_memory_only_no_extraction_file_written": true
+      },
+      {
+        "command_argv": [
+          "pdftotext",
+          "-f",
+          "1205",
+          "-l",
+          "1207",
+          "-layout",
+          "/home/duckcy/work/startup/Chu giai HS 2022 Toan tap (HQKV8).pdf",
+          "-"
+        ],
+        "first_physical_page_1_based": 1205,
+        "last_physical_page_1_based": 1207,
+        "pages_extracted": 3,
+        "pages": [
+          {
+            "physical_page_1_based": 1205,
+            "printed_footer_numbers": [
+              1205
+            ],
+            "footer_matches_physical_page": true
+          },
+          {
+            "physical_page_1_based": 1206,
+            "printed_footer_numbers": [
+              1206
+            ],
+            "footer_matches_physical_page": true
+          },
+          {
+            "physical_page_1_based": 1207,
+            "printed_footer_numbers": [
+              1207
+            ],
+            "footer_matches_physical_page": true
+          }
+        ],
+        "fresh_extraction_bytes": 7205,
+        "fresh_extraction_sha256": "a08e61c9a413230492b0897ad71162ce4a9a98e85d0e1bfc62330d9ffadae630",
+        "existing_artifact": "pdf-5513-5514-context.txt",
+        "existing_artifact_bytes": 7205,
+        "exact_match_existing_artifact": true,
+        "checked_in_memory_only_no_extraction_file_written": true
+      }
+    ],
+    "page_kind_recommendation": "physical_1_based; for these six extraction page observations only, printed footer equals physical page. Do not generalize this equality to all2409pages without checking.",
+    "limits": "The two 3-page ranges overlap at1207; only five distinct physical pages inspected in this task. Full-PDF content was not read."
+  },
+  "read_boundaries": {
+    "DOCX": "All24 nonempty text paragraphs of word/document.xml compared exactly with extracted lines, including trailing spaces; embedded image bytes hashed/compared only. No visual image review in this task.",
+    "XLSX": "Original bytes rehashed. Shared-string table decoded and complete BT2026 row stream traversed to capture headers M/P/S/CC rows1-8, sample dates row8565 and relevant merged ranges; no legal applicability or date semantics beyond explicit headers established. Earlier independent full BT2026 inventory is a separate artifact, not a reading of all39sheets.",
+    "PDF": "Original bytes rehashed; pdfinfo and fresh physical-page extraction1205-1207,1207-1209 checked against printed footers and existing artifacts. Full2409-page interpretation and transitive SectionXI notes not performed.",
+    "images": "Nine local image1..image9.png hashes/bytes checked against corresponding DOCX embedded bytes; no screenshot OCR or semantic image claims in this task.",
+    "external": "No SSH, provider/model request, legal web check, source edits or BA/SRS edits performed."
+  },
+  "elapsed_seconds": 3.722
+}

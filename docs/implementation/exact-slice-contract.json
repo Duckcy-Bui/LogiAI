@@ -1,0 +1,309 @@
+{
+  "contractVersion": "exact-slice-2026-10-20.1",
+  "date": "2026-10-20",
+  "status": "DEVELOPMENT_SLICE_WORKING_CONTRACT",
+  "authority": {
+    "basis": "User requested the next development step; D-002 and D-003 remain the narrow product decisions.",
+    "wholeSrsAccepted": false,
+    "wholeMvpAccepted": false,
+    "productQuestionsClosed": [],
+    "pushOrDeployAuthorized": false,
+    "verificationState": "UNRUN",
+    "references": [
+      "docs/requirements/v0.3/SRS.md",
+      "docs/DECISIONS.md",
+      "docs/architecture/20261020/REVIEW_NOTES.md"
+    ]
+  },
+  "stack": {
+    "status": "PROTOTYPE_ENGINEERING_CHOICE",
+    "backend": ["Python", "FastAPI", "Uvicorn", "isolated venv"],
+    "snapshot": "SQLite, Python standard library, read-only at runtime",
+    "frontend": ["static HTML", "CSS", "native ES modules", "same origin"],
+    "nodeBuildRequired": false,
+    "javascriptDependenciesRequired": false,
+    "browserHistory": "IndexedDB behind adapter",
+    "websiteAiIntegration": false,
+    "serverHistory": false,
+    "backendTestHook": "create_app(db_path, static_dir=None)",
+    "globalAppDatabaseConfiguration": "LOGIAI_DB environment variable, runtime administrator only; never a request-provided filesystem path"
+  },
+  "lookup": {
+    "method": "POST",
+    "path": "/v0.1/lookups",
+    "stateless": true,
+    "request": {
+      "required": ["mode", "inputRaw"],
+      "maxBodyBytes": 8192,
+      "fields": {"mode": "strict string", "inputRaw": "strict string"},
+      "implementedModes": ["code"],
+      "acceptedFullMatchPatterns": ["[0-9]{8}", "[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}"],
+      "normalization": "Remove exactly the two dots only after a complete match of the dotted pattern; otherwise retain eight ASCII digits unchanged.",
+      "trimAllowed": false,
+      "digitAlterationAllowed": false,
+      "paddingAllowed": false,
+      "inputRawPreserved": true,
+      "emptyInputDefinition": "The empty string only; whitespace-only strings are unsupported input.",
+      "q05FullyResolved": false,
+      "validationOrder": ["required fields and strict types", "mode", "empty input", "format", "source readiness", "exact lookup"]
+    },
+    "response": {
+      "required": ["status", "mode", "inputRaw", "normalizedInput", "sourceVersion", "exactMatches", "candidates", "questions", "issues", "lookupId"],
+      "fieldTypes": {
+        "status": "string enum from states",
+        "mode": "string|null",
+        "inputRaw": "string|null",
+        "normalizedInput": "eight ASCII digit string|null",
+        "sourceVersion": "2026.04.05|null",
+        "lookupId": "UUID string after input validation and entry into lookup processing; null for validation failures",
+        "exactMatches": "array of SourceResult, one per source row",
+        "candidates": "array, always empty in this slice",
+        "questions": "array, always empty in this slice",
+        "issues": "array of Issue"
+      },
+      "issueFields": {"code": "string", "message": "string", "provenance": "object|null"},
+      "extensionToSrsV03": "Use exactMatches for mode=code instead of the generic candidates result envelope. candidates=[] and questions=[] for every lookup response in this slice.",
+      "invalidTypeEcho": "Preserve a field only if it is a string; otherwise return null. Do not coerce numbers to strings.",
+      "invalidJsonOrBodyShape": "UNSUPPORTED_INPUT; mode, inputRaw and normalizedInput are null.",
+      "normalizedInputOnFailure": "null until input format validates; retain validated normalization for NOT_FOUND, SOURCE_UNAVAILABLE or ERROR.",
+      "sourceVersionRule": "Use the verified snapshot identity when known; otherwise null with an issue.",
+      "nonOkExactMatches": [],
+      "similarityScore": "not emitted",
+      "internalErrorDetailsPublic": false
+    },
+    "states": [
+      {"status": "OK", "http": 200, "when": "At least one exact source-row match in the verified snapshot."},
+      {"status": "NOT_FOUND", "http": 404, "when": "Supported normalized code has no match in this snapshot; no claim about universal or legal code existence."},
+      {"status": "EMPTY_INPUT", "http": 400, "when": "inputRaw is the empty string."},
+      {"status": "UNSUPPORTED_INPUT", "http": 422, "when": "Missing fields, wrong strict types, malformed body, body over 8192 bytes or unsupported format, including 4/6 digits, whitespace and Unicode digits."},
+      {"status": "UNSUPPORTED_MODE", "http": 501, "when": "mode is a string other than code, including description."},
+      {"status": "SOURCE_UNAVAILABLE", "http": 503, "when": "Snapshot missing, unreadable, or fails hash, schema or count validation."},
+      {"status": "ERROR", "http": 500, "when": "Unexpected processing failure; never fabricate empty success or source facts."}
+    ]
+  },
+  "source": {
+    "originalFile": "BIEU THUE XNK 2026.04.05.xlsx",
+    "originalSha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f",
+    "sheet": "BT2026",
+    "snapshotDateLabel": "2026.04.05",
+    "sourceVersion": "2026.04.05",
+    "dataAuthority": "Read original workbook, verify its hash, and preserve raw values. Existing inventory is a count/mapping oracle, not replacement result data.",
+    "immutableSnapshot": true,
+    "sourceRecordIdFormat": "<full-original-sha256>:BT2026:<row>",
+    "sortOrder": "source row ascending",
+    "hsAloneIsPrimaryKey": false,
+    "mergeDuplicateRows": false,
+    "quarantine": {
+      "retainRawAndProvenance": true,
+      "hsNormalized": null,
+      "reviewStatus": "NEEDS_SOURCE_REVIEW",
+      "excludedFromExactIndex": true,
+      "knownAnomalies": [
+        {"cell": "F19499", "raw": "9849170\u00a0"},
+        {"cell": "F19501", "raw": "9849170\u00a0"},
+        {"cell": "F19502", "raw": "9849170\u00a0"},
+        {"cell": "F19512", "raw": "9849190\u00a0"}
+      ],
+      "hierarchyAndNotes": "Retain 4/6-digit hierarchy rows for parent descriptions; do not classify headers or notes as malformed item codes."
+    },
+    "expectedCounts": {
+      "storedXmlRows": 19901,
+      "digitOnlyCodeRows": 15115,
+      "fourDigitCodeRows": 1081,
+      "sixDigitCodeRows": 2034,
+      "eightDigitCodeRows": 12000,
+      "distinctDuplicateEightDigitCodes": 78,
+      "eightDigitRowsInDuplicateGroups": 207,
+      "extraEightDigitDuplicateRowsBeyondFirst": 129,
+      "knownWhitespaceNumericLikeAnomalies": 4,
+      "logicalTaxFieldsPerItem": 33
+    },
+    "metadata": {
+      "method": "GET",
+      "path": "/v0.1/source",
+      "required": ["status", "snapshot", "file", "sha256", "sheet", "counts", "limitations"],
+      "snapshot": "2026.04.05",
+      "file": "BIEU THUE XNK 2026.04.05.xlsx",
+      "sha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f",
+      "successStatus": "OK",
+      "successHttp": 200,
+      "unavailableStatus": "SOURCE_UNAVAILABLE",
+      "unavailableHttp": 503,
+      "countsRule": "Use fixed count names and semantics shared with the importer, API and tests. Report measured snapshot counts and compare against the expected original-source baseline; do not present expected values as measured runtime evidence."
+    },
+    "limitations": [
+      "BT2026 exact lookup snapshot labelled 2026.04.05, not a current-law assertion.",
+      "Lexical code validation does not prove legal validity or tax applicability.",
+      "Other workbook sheets, appendix applicability and the full HS explanatory notes have not been fully verified.",
+      "SEN is unavailable.",
+      "No automatic VAT/FTA selection, exemption conclusion, unit inference or transaction tax calculation."
+    ]
+  },
+  "sourceResult": {
+    "required": ["sourceRecordId", "hsRaw", "hsNormalized", "descriptionRawParts", "descriptionComposed", "unitRaw", "taxes", "provenance", "reviewStatus"],
+    "descriptionRawPartFields": ["raw", "sheet", "cell", "row"],
+    "reviewStatus": "VALIDATED_LEXICAL",
+    "descriptionRule": "Compose the full applicable parent and item descriptions, retaining every raw part and its provenance; do not invent interpretation.",
+    "referenceExample": {"hs": "55142300", "descriptionCells": ["G8557", "G8562", "G8565"], "unitCell": "I8565", "unitRaw": "kg/m/m2"},
+    "duplicateFixture": {"hs": "98050000", "rows": [19076, 19077, 19078, 19079, 19080, 19081, 19082, 19083, 19084], "expectedExactMatches": 9},
+    "provenanceRequiredFields": ["file", "sha256", "sheet", "row", "cell"],
+    "provenanceOptionalFields": ["physicalPage1Based", "printedPageLabel", "version", "sourceDateRaw", "dateKind", "cellPresent"],
+    "unknownProvenanceRule": "Use null where unknown; do not invent page references, legal citations or dates."
+  },
+  "taxes": {
+    "shape": "object with exactly tax_01 through tax_33",
+    "mapping": [
+      {"fieldId": "tax_01", "column": "K"}, {"fieldId": "tax_02", "column": "N"}, {"fieldId": "tax_03", "column": "Q"},
+      {"fieldId": "tax_04", "column": "T"}, {"fieldId": "tax_05", "column": "W"}, {"fieldId": "tax_06", "column": "Z"},
+      {"fieldId": "tax_07", "column": "AC"}, {"fieldId": "tax_08", "column": "AF"}, {"fieldId": "tax_09", "column": "AI"},
+      {"fieldId": "tax_10", "column": "AL"}, {"fieldId": "tax_11", "column": "AO"}, {"fieldId": "tax_12", "column": "AR"},
+      {"fieldId": "tax_13", "column": "AU"}, {"fieldId": "tax_14", "column": "AX"}, {"fieldId": "tax_15", "column": "BA"},
+      {"fieldId": "tax_16", "column": "BD"}, {"fieldId": "tax_17", "column": "BG"}, {"fieldId": "tax_18", "column": "BJ"},
+      {"fieldId": "tax_19", "column": "BM"}, {"fieldId": "tax_20", "column": "BP"}, {"fieldId": "tax_21", "column": "BS"},
+      {"fieldId": "tax_22", "column": "BV"}, {"fieldId": "tax_23", "column": "BW"}, {"fieldId": "tax_24", "column": "BX"},
+      {"fieldId": "tax_25", "column": "BY"}, {"fieldId": "tax_26", "column": "BZ"}, {"fieldId": "tax_27", "column": "CA"},
+      {"fieldId": "tax_28", "column": "CG"}, {"fieldId": "tax_29", "column": "CJ"}, {"fieldId": "tax_30", "column": "CM"},
+      {"fieldId": "tax_31", "column": "CP"}, {"fieldId": "tax_32", "column": "CS"}, {"fieldId": "tax_33", "column": "CV"}
+    ],
+    "requiredPerField": ["fieldId", "sourceLabelRaw", "displayLabel", "column", "rawValue", "normalizedValue", "rateType", "availability", "legalRaw", "sourceDateRaw", "dateKind", "effectiveDateRaw", "provenance"],
+    "rawValueType": "string; empty stored string remains empty string; lexical zero remains string zero. If a source cell is absent, preserve provenance.cellPresent=false and do not claim a stored empty string.",
+    "availabilityValues": ["PRESENT", "BLANK_IN_SOURCE"],
+    "uninterpretedDefault": {"normalizedValue": null, "rateType": "unknown"},
+    "rawComplexValuesPreserved": ["8/10", "60 (NHN: 120)", "*/8/10", "0 (-PH)", "2,7; M: 5,4", "2,7/0; M: 4/0", "MT"],
+    "sourceHeaderPreserved": true,
+    "rceptSourceSpellingPreserved": true,
+    "legalDateMappings": [
+      {"taxFields": ["tax_01"], "legalColumn": "L", "dateColumn": "M", "dateKind": "source_declared_effective_date"},
+      {"taxFields": ["tax_02"], "legalColumn": "O", "dateColumn": "P", "dateKind": "source_declared_effective_date"},
+      {"taxFields": ["tax_03"], "legalColumn": "R", "dateColumn": "S", "dateKind": "source_declared_effective_date"},
+      {"taxFields": ["tax_22", "tax_23", "tax_24", "tax_25", "tax_26", "tax_27"], "legalColumn": "CB", "dateColumn": "CC", "dateKind": "unknown", "effectiveDateRaw": null}
+    ],
+    "unprovenMappings": "Keep null with an issue; do not infer adjacent legal/date columns.",
+    "dateRule": "Preserve sourceDateRaw. Populate effectiveDateRaw only where the source label establishes that meaning; source_declared_effective_date does not establish current legal effect."
+  },
+  "history": {
+    "storage": "browser-local IndexedDB adapter, prototype engineering choice",
+    "operations": ["create empty session", "list", "reopen", "delete selected session", "reload", "reopen same browser/profile/origin"],
+    "savePolicy": "Save successful OK lookup snapshots only; no prototype persistence of drafts or unsuccessful requests.",
+    "snapshotFields": ["local id", "saved timestamp", "inputRaw", "normalizedInput", "complete lookup response", "sourceVersion"],
+    "reopenRule": "Read the saved snapshot; do not re-query or silently replace its source/results.",
+    "saveFailureRule": "Report failure visibly; never claim the lookup was saved.",
+    "sameOriginBrowserDataMustExist": true,
+    "accountRequired": false,
+    "serverHistoryApi": false,
+    "sync": false,
+    "automaticAgeExpiryInPrototype": false,
+    "durabilityOrRecoveryPromise": false,
+    "finalRetentionPolicy": "PENDING_Q04_Q12",
+    "sharedBrowserAccessEncryptionPhysicalErasure": "PENDING_SECURITY_REVIEW"
+  },
+  "descriptionMode": {
+    "implemented": false,
+    "ui": "Visibly unavailable",
+    "http": 501,
+    "status": "UNSUPPORTED_MODE",
+    "exactMatches": [],
+    "candidates": [],
+    "questions": [],
+    "futureInvariant": "Ask specific necessary missing facts before revealing any HS candidates through any public field, then reassess; sufficiency is not certainty.",
+    "openQuestions": ["Q-02", "Q-03"]
+  },
+  "operations": {
+    "health": {"method": "GET", "path": "/healthz", "http": 200, "body": {"status": "ok"}, "meaning": "Process liveness only, not source readiness."},
+    "logUserInputByDefault": false,
+    "logUserResultsByDefault": false
+  },
+  "verification": {
+    "status": "UNRUN",
+    "minimumEvidence": [
+      "Original workbook hash and measured snapshot counts/mapping",
+      "Plain/dotted/leading-zero exact lookup, snapshot-scoped NOT_FOUND",
+      "Empty, number, 4/6-digit, whitespace and Unicode digit validation",
+      "Separate source-unavailable and processing-error responses; description 501",
+      "Full inherited description and 33 raw taxes, blank/zero and complex tax strings",
+      "Nine distinct 98050000 rows and four quarantined malformed source rows",
+      "Source metadata and no default user-input/result logs",
+      "Browser history create/reopen/delete/reload/browser reopen, immutable saved results and visible storage failures"
+    ],
+    "reportRule": "Record actual execution and limitations. Documentation is not runtime, Security, business acceptance or production-readiness evidence."
+  },
+  "amendments": [
+    {
+      "id": "EC-001",
+      "version": "exact-slice-2026-10-20.1-EC001",
+      "date": "2026-10-20",
+      "baseContractVersion": "exact-slice-2026-10-20.1",
+      "classification": "ENGINEERING_AMENDMENT_NOT_OWNER_PRODUCT_DECISION",
+      "changeRule": "Preserve the base version and its historical fields; this amendment clarifies the effective working count/source-readiness policy where details overlap.",
+      "productDecisionsChanged": false,
+      "requirementsV02V03Changed": false,
+      "reviewInputs": [
+        {"artifact": "importer-static-review.json", "bundleId": "9a804d59-207f-4ee4-af80-3c6f417310bb", "scope": "static review; generated code not executed", "accepted": false},
+        {"artifact": "api-static-review.json", "bundleId": "7e8259f3-afb4-4ce4-a0f5-9d28243517f1", "scope": "static review; generated code not executed", "accepted": false}
+      ],
+      "implementationState": "Data/API bundles received; corrections queued; no fix completion or execution is established by this amendment.",
+      "verificationState": "UNRUN",
+      "acceptanceState": "UNRUN_NOT_ACCEPTED",
+      "counts": {
+        "apiNames": "Use measured importer keys in GET /v0.1/source.counts; retain source.expectedCounts names as the baseline vocabulary.",
+        "metadataType": "Nonnegative integers with explicit count definitions; expected numbers must not be presented as measured results.",
+        "mappings": [
+          {"importerKey": "xmlRows", "baselineKey": "storedXmlRows", "expectedOriginal": 19901, "remeasurableFromRecordsDb": false, "basis": "All stored BT2026 worksheet XML row elements, including header and blank rows."},
+          {"importerKey": "pureAsciiCode4", "baselineKey": "fourDigitCodeRows", "expectedOriginal": 1081, "remeasurableFromRecordsDb": false, "basis": "Four-ASCII-digit F hierarchy rows; not persisted as records."},
+          {"importerKey": "pureAsciiCode6", "baselineKey": "sixDigitCodeRows", "expectedOriginal": 2034, "remeasurableFromRecordsDb": false, "basis": "Six-ASCII-digit F hierarchy rows; not persisted as records."},
+          {"importerKey": "pureAsciiCode8", "baselineKey": "eightDigitCodeRows", "expectedOriginal": 12000, "remeasurableFromRecordsDb": true, "basis": "One stored record per exact eight-ASCII-digit source F row, excluding quarantine."},
+          {"importerExpression": "pureAsciiCode4 + pureAsciiCode6 + pureAsciiCode8", "baselineKey": "digitOnlyCodeRows", "expectedOriginal": 15115, "remeasurableFromRecordsDb": false, "condition": "The original-source baseline has no other digit-only lengths; do not generalize the sum to arbitrary fixtures."},
+          {"importerKey": "distinctCode8", "baselineKey": null, "baselineExpression": "eightDigitCodeRows - extraEightDigitDuplicateRowsBeyondFirst", "expectedOriginal": 11871, "remeasurableFromRecordsDb": true, "basis": "Distinct stored normalized eight-digit codes; this is a derived original-source expectation, not a new base expectedCounts key."},
+          {"importerKey": "duplicateCode8Groups", "baselineKey": "distinctDuplicateEightDigitCodes", "expectedOriginal": 78, "remeasurableFromRecordsDb": true, "basis": "Count of eight-digit code groups with multiplicity greater than one."},
+          {"importerKey": "duplicateCode8GroupsPrefix98", "baselineKey": null, "baselineObservation": "Every original eight-digit duplicate group has prefix 98.", "expectedOriginal": 78, "remeasurableFromRecordsDb": true},
+          {"importerKey": null, "dbExpression": "sum(multiplicity for eight-digit code groups with multiplicity > 1)", "baselineKey": "eightDigitRowsInDuplicateGroups", "expectedOriginal": 207, "remeasurableFromRecordsDb": true},
+          {"importerKey": null, "dbExpression": "sum(multiplicity - 1 for eight-digit code groups with multiplicity > 1)", "equivalentImporterExpression": "pureAsciiCode8 - distinctCode8", "baselineKey": "extraEightDigitDuplicateRowsBeyondFirst", "expectedOriginal": 129, "remeasurableFromRecordsDb": true},
+          {"importerKey": "quarantinedDigitLike", "baselineKey": "knownWhitespaceNumericLikeAnomalies", "expectedOriginal": 4, "remeasurableFromRecordsDb": true, "mappingIsConditional": true, "condition": "The importer digit-like predicate is broader than seven digits plus NBSP. Verify exact raw values and rows of all four known anomalies before treating these original-source counts as equal."},
+          {"importerKey": "storedRecords", "baselineKey": null, "importerExpression": "pureAsciiCode8 + quarantinedDigitLike", "expectedOriginal": 12004, "remeasurableFromRecordsDb": true, "basis": "All DB records, including quarantine; this is not xmlRows."},
+          {"importerKey": "flaggedRecords", "baselineKey": null, "expectedOriginal": null, "remeasurableFromRecordsDb": true, "basis": "Stored record JSON with a nonempty sourceFlags list; report measured count without inventing an expected value."},
+          {"importerKey": "otherNonBlankF", "baselineKey": null, "expectedOriginal": null, "remeasurableFromRecordsDb": false, "basis": "Nonblank source F not a supported pure code or digit-like quarantine row; includes excluded source text."},
+          {"importerKey": "blankFHeadingRows", "baselineKey": null, "expectedOriginal": null, "remeasurableFromRecordsDb": false, "basis": "Source rows with blank F and nonblank G; not the same predicate as all blank/whitespace F rows."},
+          {"importerKey": null, "baselineKey": "logicalTaxFieldsPerItem", "expectedOriginal": 33, "remeasurableFromRecordsDb": true, "basis": "Validate each stored record JSON tax key set; this is structural cardinality, not a source-row count."}
+        ],
+        "dbValidation": [
+          "Validate required count schema, integer types and nonnegative values.",
+          "Remeasure stored records, valid eight-digit rows, distinct codes, duplicate groups and prefix-98 duplicate groups from actual records.",
+          "Remeasure quarantine and nonempty sourceFlags counts from record status/JSON, retaining malformed raw values and row identities.",
+          "Validate record JSON, provenance and all 33 tax keys; compare DB-remeasurable metadata counts to actual records.",
+          "Check count relations, including storedRecords = pureAsciiCode8 + quarantinedDigitLike and distinctCode8 <= pureAsciiCode8.",
+          "An empty records table, missing required counts or any identity/schema/count inconsistency is SOURCE_UNAVAILABLE, not NOT_FOUND."
+        ],
+        "workbookOnlyValidation": "Importer measures XML/hierarchy/omitted-row counts from the workbook. Runner compares the pinned original source to the baseline before preview. API can check declared metadata and its relations, but cannot independently remeasure omitted workbook rows from the records DB.",
+        "fixtureRule": "Fixtures retain their own measured counts and definitions; never require original-workbook numeric totals for a fixture."
+      },
+      "factory": {
+        "effectiveSignature": "create_app(db_path, static_dir=None, *, expected_source_sha256=None)",
+        "backwardCompatibleCalls": ["create_app(db_path)", "create_app(db_path, static_dir)"],
+        "parameterAuthority": "Direct fixture/admin configuration only; never HTTP input, header, query or body.",
+        "nonePolicy": "No external original-source SHA pin for fixture/admin use; still validate declared SHA shape, snapshot identity, schema, measured-count consistency and provenance. This is not bypass of source readiness.",
+        "explicitFixtureShaAllowed": true,
+        "globalAppExpectedSourceSha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f",
+        "globalAppShaIsFixed": true,
+        "fixtureIsOriginalSourceEvidence": false
+      },
+      "artifactIntegrity": {
+        "workbookShaRole": "Source identity, separate from full SQLite artifact bytes.",
+        "fullDbShaRole": "Materialized database artifact integrity.",
+        "fullDbHashVerifier": "Runner before preview, compared with the pinned materialized artifact hash.",
+        "dbNamespace": "Read-only for the preview lifecycle; SQLite opened mode=ro.",
+        "perRequestFullDbHash": false,
+        "sourceReadinessValidationRetained": true,
+        "artifactReplacementPolicy": "Runner re-verifies the replacement and source readiness is initialized for that artifact; no silent trust of a changed DB.",
+        "runnerReceiptOrNamespaceVerificationEstablishedHere": false
+      },
+      "healthUnchanged": {"method": "GET", "path": "/healthz", "http": 200, "exactBody": {"status": "ok"}, "sourceAvailabilityAffectsLiveness": false},
+      "sourceReadiness": {"paths": ["/v0.1/source", "/v0.1/lookups"], "failureStatus": "SOURCE_UNAVAILABLE", "failureHttp": 503},
+      "changelog": [
+        "Map importer count vocabulary to unchanged baseline expectedCounts and state DB-versus-workbook measurement limits.",
+        "Extend the factory with an optional keyword source SHA pin while preserving existing calls; global app remains pinned to the original workbook.",
+        "Place full DB hash verification before preview under the runner and require a read-only DB namespace; retain API source readiness without per-request full DB hashing.",
+        "Keep health liveness behavior, source semantics, runtime status and product acceptance unchanged."
+      ]
+    }
+  ]
+}

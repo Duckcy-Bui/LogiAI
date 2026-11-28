@@ -1,0 +1,56 @@
+{
+  "status": "REVIEW_ONLY_NOT_ACCEPTANCE",
+  "findings": [
+    {
+      "id": "L-01",
+      "severity": "high",
+      "file": "BA.md; SRS.md",
+      "requirement_id": "BR-01; FR-09; NFR-01",
+      "problem": "Bản nháp trình bày metadata và việc kiểm chứng nguồn chưa có bằng chứng trong prompt như thông tin đã được cung cấp.",
+      "evidence": "BA khẳng định manifest cho biết ba file đã chuyển lên VPS và kiểm tra SHA-256. SRS ghi kích thước byte, ba SHA-256, còn BA ghi PDF có 2.409 trang. Nguồn độc lập được cung cấp không chứa các thông tin này. Các số 1207–1209 xuất hiện trên trang trích không chứng minh đó là chỉ số trang vật lý của PDF như SRS khẳng định.",
+      "suggested_fix": "Bỏ các khẳng định chưa được chứng minh hoặc đánh dấu chưa xác minh; không sử dụng các hash này làm provenance đã kiểm chứng. Ghi PDF theo số trang hiển thị 1207–1209 và để chỉ số trang vật lý chưa xác định."
+    },
+    {
+      "id": "L-02",
+      "severity": "medium",
+      "file": "TRACEABILITY.csv; BA.md; SRS.md",
+      "requirement_id": "BR-01; BR-02; BR-07; BR-09; NFR-04",
+      "problem": "Một số tham chiếu không truy được tới bằng chứng độc lập trong prompt và đang biến đề xuất hoặc thông tin chưa kiểm chứng thành nguồn yêu cầu.",
+      "evidence": "TRACEABILITY dẫn DOCX-L001–L024 nhưng không có bảng đối chiếu ID với nguyên văn; đồng thời dẫn 'hợp đồng HS dạng chuỗi được cung cấp', 'quy định điểm khớp được cung cấp', 'hợp đồng thuế được cung cấp' và 'ghi chú Lead image2/image7'. Prompt không cung cấp các hợp đồng hoặc nội dung ghi chú ảnh này độc lập. AC-14 và BA gán mẫu 100% polyester, 120 g/m², 90% cho UI cũ, trong khi SOURCE REQUIREMENTS chỉ nói mô tả web cũ sai, không nêu các giá trị đó.",
+      "suggested_fix": "Bổ sung bảng ID nguồn gắn nguyên văn DOCX đã cung cấp. Thay các nguồn 'hợp đồng/quy định được cung cấp' bằng nguồn thực có hoặc nhãn ĐỀ XUẤT. Ghi rõ giới hạn ghi chú 9 ảnh chưa có nội dung độc lập để đối chiếu trong lượt review; nếu giữ mẫu AC-14 thì ghi là fixture giả lập, chưa xác minh xuất xứ UI cũ."
+    },
+    {
+      "id": "L-03",
+      "severity": "medium",
+      "file": "SRS.md",
+      "requirement_id": "BR-10; FR-09; AC-25; AC-26; AC-28",
+      "problem": "Contract thuế có nguy cơ gán ngày nguồn thành ngày hiệu lực khi ý nghĩa cột ngày chưa được chứng minh.",
+      "evidence": "EXCEL EVIDENCE cung cấp các ngày tại M8565, P8565, S8565 và CC8565 nhưng không cung cấp tiêu đề xác nhận loại ngày. SRS dùng trường effectiveDateRaw cho mỗi tax và yêu cầu 'Giữ ngày hiệu lực nguồn khai báo'. Nguyên tắc phân biệt các loại ngày đã có, nhưng chưa có mapping đủ chứng cứ cho nhãn effectiveDateRaw.",
+      "suggested_fix": "Giữ ngày ở sourceDateRaw và dateKind=unknown cho đến khi có bằng chứng về ý nghĩa cột; chỉ điền effectiveDateRaw sau xác minh. Bổ sung tiêu chí không suy ngày hiệu lực từ riêng giá trị ngày hoặc vị trí ô, và theo dõi trong Q-07/Q-08."
+    }
+  ],
+  "positive_checks": [
+    "Review chỉ dựa trên text DOCX được cung cấp, metadata/mapping 33 thuế/ví dụ Excel và trích PDF có số trang 1207–1209; không đọc toàn bộ workbook/PDF hoặc kiểm chứng ảnh gốc.",
+    "Mapping đủ 33 trường khớp nguồn về thứ tự, cột, ô và giá trị mẫu; giữ trống khác 0, VAT 8/10 và căn cứ CB/CC dùng chung cho RCEPT A–F.",
+    "BR-04–BR-06 và các ca biên giữ đúng <85% và >170 g/m²; không suy tổng xơ staple tổng hợp từ riêng 65% polyester; yêu cầu làm rõ phần còn lại, điều kiện bông và kiểu dệt.",
+    "Không tự đính chính 56142300 thành 55142300; không suy áp dụng phụ lục từ Chương 55 hoặc coi snapshot là pháp luật hiện hành đã xác minh.",
+    "Điểm khớp, chính sách lịch sử, định danh/quyền, API và chỉ tiêu vận hành được để mở hoặc ghi ĐỀ XUẤT; chưa có bằng chứng owner phê duyệt.",
+    "Các AC được ghi chưa chạy. Review này không đánh giá giao diện/code, không nghiệm thu BA/SRS và không cấp quyền deploy."
+  ],
+  "owner_decisions_required": [
+    "Q-01",
+    "Q-02",
+    "Q-03",
+    "Q-04",
+    "Q-05",
+    "Q-06",
+    "Q-07",
+    "Q-08",
+    "Q-09",
+    "Q-10",
+    "Q-11",
+    "Q-12",
+    "Q-13"
+  ],
+  "can_start_product_code": false
+}

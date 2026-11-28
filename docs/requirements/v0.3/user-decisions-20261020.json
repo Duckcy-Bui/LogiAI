@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-20",
+  "source": "Direct user message in this session; quoted verbatim by task owner",
+  "quote_exact": "lưu trên trình duyệt trước đã, hỏi bổ sung trước đã",
+  "scope": "Narrow product decisions only; not approval of complete BA/SRS, technical contract, implementation, tests or production",
+  "decisions": [
+    {
+      "id": "UD-20261020-01",
+      "approved_scope": "MVP history persists on the current browser; account and cross-device sync are not required now.",
+      "requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "acceptance_ids": [
+        "AC-35",
+        "AC-36"
+      ],
+      "not_decided": [
+        "retention period",
+        "history encryption/access policy",
+        "IndexedDB versus localStorage or another mechanism",
+        "draft/error/incomplete-result storage",
+        "historical snapshot/relookup semantics"
+      ],
+      "root_decision_id": "D-002"
+    },
+    {
+      "id": "UD-20261020-02",
+      "approved_scope": "For description lookup, ask necessary follow-up questions before revealing HS candidates when required facts are missing. Exact-code lookup stays direct.",
+      "overrides": "Earlier DOCX-L009/v0.2 allowance to reveal candidates while necessary facts are missing; source text is preserved unchanged.",
+      "requirements": [
+        "FR-04",
+        "FR-05",
+        "FR-10",
+        "BR-15"
+      ],
+      "acceptance_ids": [
+        "AC-04",
+        "AC-11",
+        "AC-18",
+        "AC-37",
+        "AC-38"
+      ],
+      "not_decided": [
+        "sufficiency criteria and detailed question policy",
+        "whether unresolved conflicting facts may proceed",
+        "candidate count, pagination/topK and ranking",
+        "scoring formula, thresholds and approval",
+        "4/6-digit HS behavior or input normalization"
+      ],
+      "root_decision_id": "D-003"
+    }
+  ],
+  "whole_srs_approved": false,
+  "prior_lead_review_applies_to_v03": false,
+  "runtime_evidence": false,
+  "root_decision_register": "../../DECISIONS.md"
+}

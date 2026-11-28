@@ -1,0 +1,13 @@
+{
+  "id": "3aac2659-72ab-45b7-9c05-428f670e7167",
+  "role": "st-lead",
+  "requested_model": "gpt-6-astra",
+  "effort_requested": "high",
+  "runtime_reported_models": [],
+  "state": "HANDOFF",
+  "exit_code": 0,
+  "duration_seconds": 288.05,
+  "stdout_sha256": "7576d4fed4422f03005f6b144c775c06a878640b0a827c25934447641680a8c9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "accepted": false
+}

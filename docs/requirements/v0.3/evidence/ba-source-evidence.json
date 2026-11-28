@@ -1,0 +1,309 @@
+{
+  "sheet_count": 39,
+  "sheets": [
+    "BIA",
+    "HT",
+    "BT2026",
+    "BANG",
+    "6QT",
+    "PL1",
+    "PL2",
+    "AC",
+    "AT",
+    "AJ",
+    "VJ",
+    "AK",
+    "AANZ",
+    "AI",
+    "VK",
+    "VC",
+    "EAV",
+    "CPTPP",
+    "AKH",
+    "EV-NK",
+    "EU",
+    "VNCU",
+    "UKV",
+    "VI",
+    "VNCAM",
+    "RCEPT-A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "XK",
+    "EV-XK",
+    "UKV-XK",
+    "CPTPP-XK",
+    "DB",
+    "MT",
+    "CU",
+    "MOI"
+  ],
+  "tax_field_count": 33,
+  "tax_fields": [
+    {
+      "ordinal": 1,
+      "column": "K",
+      "source_header": "NK\nTT",
+      "sample_value": "18",
+      "sample_cell": "K8565"
+    },
+    {
+      "ordinal": 2,
+      "column": "N",
+      "source_header": "NK\nưu\nđãi",
+      "sample_value": "12",
+      "sample_cell": "N8565"
+    },
+    {
+      "ordinal": 3,
+      "column": "Q",
+      "source_header": "VAT",
+      "sample_value": "8/10",
+      "sample_cell": "Q8565"
+    },
+    {
+      "ordinal": 4,
+      "column": "T",
+      "source_header": "ACFTA",
+      "sample_value": "5",
+      "sample_cell": "T8565"
+    },
+    {
+      "ordinal": 5,
+      "column": "W",
+      "source_header": "ATIGA",
+      "sample_value": "0",
+      "sample_cell": "W8565"
+    },
+    {
+      "ordinal": 6,
+      "column": "Z",
+      "source_header": "AJCEP",
+      "sample_value": "5",
+      "sample_cell": "Z8565"
+    },
+    {
+      "ordinal": 7,
+      "column": "AC",
+      "source_header": "VJEPA",
+      "sample_value": "5",
+      "sample_cell": "AC8565"
+    },
+    {
+      "ordinal": 8,
+      "column": "AF",
+      "source_header": "AKFTA",
+      "sample_value": "0",
+      "sample_cell": "AF8565"
+    },
+    {
+      "ordinal": 9,
+      "column": "AI",
+      "source_header": "AANZFTA",
+      "sample_value": "0",
+      "sample_cell": "AI8565"
+    },
+    {
+      "ordinal": 10,
+      "column": "AL",
+      "source_header": "AIFTA",
+      "sample_value": "5",
+      "sample_cell": "AL8565"
+    },
+    {
+      "ordinal": 11,
+      "column": "AO",
+      "source_header": "VKFTA",
+      "sample_value": "0",
+      "sample_cell": "AO8565"
+    },
+    {
+      "ordinal": 12,
+      "column": "AR",
+      "source_header": "VCFTA",
+      "sample_value": "0",
+      "sample_cell": "AR8565"
+    },
+    {
+      "ordinal": 13,
+      "column": "AU",
+      "source_header": "VN-EAEU",
+      "sample_value": "0",
+      "sample_cell": "AU8565"
+    },
+    {
+      "ordinal": 14,
+      "column": "AX",
+      "source_header": "CPTPP",
+      "sample_value": "0",
+      "sample_cell": "AX8565"
+    },
+    {
+      "ordinal": 15,
+      "column": "BA",
+      "source_header": "AHKFTA",
+      "sample_value": "12",
+      "sample_cell": "BA8565"
+    },
+    {
+      "ordinal": 16,
+      "column": "BD",
+      "source_header": "VNCU",
+      "sample_value": "",
+      "sample_cell": "BD8565"
+    },
+    {
+      "ordinal": 17,
+      "column": "BG",
+      "source_header": "EVFTA",
+      "sample_value": "0",
+      "sample_cell": "BG8565"
+    },
+    {
+      "ordinal": 18,
+      "column": "BJ",
+      "source_header": "UKVFTA",
+      "sample_value": "0",
+      "sample_cell": "BJ8565"
+    },
+    {
+      "ordinal": 19,
+      "column": "BM",
+      "source_header": "VN-LAO",
+      "sample_value": "0",
+      "sample_cell": "BM8565"
+    },
+    {
+      "ordinal": 20,
+      "column": "BP",
+      "source_header": "VN-CAM",
+      "sample_value": "",
+      "sample_cell": "BP8565"
+    },
+    {
+      "ordinal": 21,
+      "column": "BS",
+      "source_header": "VIFTA",
+      "sample_value": "8.4",
+      "sample_cell": "BS8565"
+    },
+    {
+      "ordinal": 22,
+      "column": "BV",
+      "source_header": "RCEPT-A",
+      "sample_value": "12",
+      "sample_cell": "BV8565"
+    },
+    {
+      "ordinal": 23,
+      "column": "BW",
+      "source_header": "RCEPT-B",
+      "sample_value": "12",
+      "sample_cell": "BW8565"
+    },
+    {
+      "ordinal": 24,
+      "column": "BX",
+      "source_header": "RCEPT-C",
+      "sample_value": "12",
+      "sample_cell": "BX8565"
+    },
+    {
+      "ordinal": 25,
+      "column": "BY",
+      "source_header": "RCEPT-D",
+      "sample_value": "12",
+      "sample_cell": "BY8565"
+    },
+    {
+      "ordinal": 26,
+      "column": "BZ",
+      "source_header": "RCEPT-E",
+      "sample_value": "12",
+      "sample_cell": "BZ8565"
+    },
+    {
+      "ordinal": 27,
+      "column": "CA",
+      "source_header": "RCEPT-F",
+      "sample_value": "12",
+      "sample_cell": "CA8565"
+    },
+    {
+      "ordinal": 28,
+      "column": "CG",
+      "source_header": "TT\nĐB",
+      "sample_value": "",
+      "sample_cell": "CG8565"
+    },
+    {
+      "ordinal": 29,
+      "column": "CJ",
+      "source_header": "XK",
+      "sample_value": "",
+      "sample_cell": "CJ8565"
+    },
+    {
+      "ordinal": 30,
+      "column": "CM",
+      "source_header": "XK\nCP\nTPP",
+      "sample_value": "",
+      "sample_cell": "CM8565"
+    },
+    {
+      "ordinal": 31,
+      "column": "CP",
+      "source_header": "XK\nEV",
+      "sample_value": "",
+      "sample_cell": "CP8565"
+    },
+    {
+      "ordinal": 32,
+      "column": "CS",
+      "source_header": "XK\nUKV",
+      "sample_value": "",
+      "sample_cell": "CS8565"
+    },
+    {
+      "ordinal": 33,
+      "column": "CV",
+      "source_header": "Thuế BV\nMT",
+      "sample_value": "",
+      "sample_cell": "CV8565"
+    }
+  ],
+  "sample_rows": {
+    "8557": {
+      "F8557": "5514",
+      "G8557": "Vải dệt thoi bằng xơ staple tổng hợp, có hàm lượng loại xơ này chiếm dưới 85% tính theo khối lượng, pha chủ yếu hoặc pha duy nhất với bông, định lượng trên 170 g/m2"
+    },
+    "8562": {
+      "G8562": "- Đã nhuộm:"
+    },
+    "8565": {
+      "F8565": "55142300",
+      "G8565": "- - Vải dệt thoi khác từ xơ staple polyeste",
+      "I8565": "kg/m/m2"
+    }
+  },
+  "sample_tax_provenance": {
+    "L8565": "15/2023/QĐ-TTg",
+    "M8565": "15/07/2023",
+    "O8565": "26/2023/NĐ-CP",
+    "P8565": "15/07/2023",
+    "R8565": "181/2025/NĐ-CP",
+    "S8565": "01/07/2025",
+    "CB8565": "129/2022/NĐ-CP",
+    "CC8565": "30/12/2022"
+  },
+  "appendix_1_title": {
+    "H3": "DANH MỤC HÀNG HÓA, DỊCH VỤ KHÔNG ĐƯỢC GIẢM THUẾ SUẤT THUẾ GIÁ TRỊ GIA TĂNG"
+  },
+  "appendix_1_legal_header": {
+    "H4": "(Kèm theo Nghị định số 174/2025/NĐ-CP ngày 30 tháng 6 năm 2025 của Chính phủ)"
+  },
+  "import_warning": "33 logical tax fields are not 33 adjacent physical columns. Preserve null vs zero, date/legal reference triples; RCEPT A-F share CB/CC; row5 has stray numeric labels; do not infer tax fields from all numeric header cells."
+}

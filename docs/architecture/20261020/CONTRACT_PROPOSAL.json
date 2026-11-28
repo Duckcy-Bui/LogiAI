@@ -1,0 +1,645 @@
+{
+  "status": "PROPOSAL_NOT_ACCEPTANCE",
+  "contractVersion": "draft-2026-10-20",
+  "kind": "Đặc tả dữ liệu đề xuất, không phải mã thực thi hoặc JSON Schema đã kiểm chứng",
+  "authority": {
+    "applied": [
+      "D-002",
+      "D-003"
+    ],
+    "v02Accepted": false,
+    "v03ReadOrReviewed": false,
+    "technicalChoicesOwnerApproved": false
+  },
+  "transport": {
+    "lookupEndpointProposal": "POST /v0.1/lookups",
+    "serverSessionEndpoints": [],
+    "stateless": true,
+    "httpStatusMapping": "TBD",
+    "websiteAIProvider": "TBD",
+    "websiteServiceAuthentication": "TBD",
+    "websiteAIBilling": "TBD",
+    "developmentSubscriptionCredentialsAllowedAsWebsiteBackend": false
+  },
+  "request": {
+    "fields": {
+      "contractVersion": "string",
+      "requestId": "string; định danh tương quan, không phải session server",
+      "mode": "code | description",
+      "inputRaw": "string; không nhận HS dạng number",
+      "sourceVersion": "string; snapshot được chọn rõ ràng",
+      "clientContext": "object | null; bắt buộc mang đủ context khi tiếp tục lượt mô tả"
+    },
+    "exactSliceProposal": {
+      "acceptedShapeForInitialSlice": "Chuỗi đúng tám chữ số liên tiếp; chờ review phạm vi hẹp",
+      "dottedOrWhitespaceInput": "TBD; không tự chuẩn hóa trong slice đề xuất",
+      "groupCodes4Or6Digits": "TBD; không pad thành tám số",
+      "outsideSliceResponseProposal": "UNSUPPORTED_INPUT với issue mô tả phạm vi; không kết luận mã không hợp lệ về pháp lý",
+      "emptyInputResponseProposal": "EMPTY_INPUT"
+    }
+  },
+  "clientContext": {
+    "fields": {
+      "contextVersion": "string",
+      "contractVersion": "string",
+      "sourceVersion": "string",
+      "rulesetVersion": "string | null",
+      "descriptionRaw": "string",
+      "answerHistory": "array<Answer>"
+    },
+    "Answer": {
+      "answerId": "string",
+      "questionId": "string",
+      "field": "string; đường dẫn thuộc tính rõ ràng",
+      "valueRaw": "string",
+      "value": "giá trị có kiểu hoặc null",
+      "knowledgeState": "provided | unknown",
+      "supersedesAnswerId": "string | null; sửa câu trả lời phải có dấu vết"
+    },
+    "rules": [
+      "Client gửi lại mô tả gốc và các lượt trả lời; không chỉ gửi localSessionId.",
+      "Server kiểm tra và tái dựng thuộc tính ở mỗi request; không tin cờ sufficiency, score hoặc candidates từ client.",
+      "Answer field/questionId phải phù hợp bộ quy tắc và context; không nhận thuộc tính điều khiển nội bộ từ người dùng.",
+      "Câu trả lời unknown vẫn để thuộc tính ở trạng thái chưa biết.",
+      "Đề xuất context khác phiên bản hoặc source không còn hỗ trợ trả ERROR với issue CONTEXT_VERSION_UNSUPPORTED hoặc SOURCE_VERSION_UNAVAILABLE; không âm thầm chuyển phiên bản.",
+      "Giới hạn kích thước và số lượt: TBD, phải kiểm tra trước xử lý.",
+      "Không lưu context hội thoại tại backend giữa các request. Chính sách lưu context trong browser còn chờ quyết định về bản nháp/lượt hỏi."
+    ]
+  },
+  "response": {
+    "fields": {
+      "contractVersion": "string",
+      "requestId": "string",
+      "mode": "code | description",
+      "status": "OK | NEEDS_INFORMATION | CONFLICT | EMPTY_INPUT | NOT_FOUND | UNSUPPORTED_INPUT | ERROR",
+      "sourceVersion": "string | null; null chỉ khi không xác định được và có issue",
+      "rulesetVersion": "string | null",
+      "sufficiency": "object | null; null cho exact-code",
+      "questions": "array<Question>",
+      "attributes": "{matched: array, missing: array, conflicting: array}",
+      "exactMatches": "array<SourceResult>",
+      "candidates": "array<Candidate>",
+      "issues": "array<Issue>",
+      "nextClientContext": "object | null",
+      "limitations": "array<string>"
+    },
+    "sufficiencyFields": {
+      "state": "INSUFFICIENT | CONFLICTING | SUFFICIENT",
+      "criteriaVersion": "string",
+      "evidenceRefs": "array; bằng chứng cho đánh giá, không phải cờ tin từ client"
+    },
+    "invariants": [
+      "mode=code đi thẳng exact lookup, questions=[], candidates=[], sufficiency=null; kết quả nằm ở exactMatches.",
+      "mode=description luôn exactMatches=[].",
+      "NEEDS_INFORMATION chỉ dùng cho thiếu dữ kiện nghiệp vụ: questions có ít nhất một phần tử với field rõ, candidates=[].",
+      "CONFLICT là đề xuất riêng cho thông tin mâu thuẫn; không trộn với missing; candidates=[]. Nếu vừa thiếu vừa mâu thuẫn, đề xuất ưu tiên CONFLICT và giữ cả hai danh sách.",
+      "Description chỉ được có candidates khi sufficiency.state=SUFFICIENT theo bộ tiêu chí đã được review cho phạm vi đó.",
+      "SUFFICIENT không bảo đảm một ứng viên, có ứng viên, hoặc phân loại đúng.",
+      "NOT_FOUND chỉ nói không tìm thấy trong nguồn/phạm vi xử lý đã nêu; không khẳng định mã không tồn tại toàn cầu.",
+      "ERROR không giả làm NOT_FOUND hoặc OK rỗng; lỗi bộ quy tắc chưa sẵn sàng không giả làm thiếu thuộc tính người dùng.",
+      "EMPTY_INPUT, UNSUPPORTED_INPUT và ERROR không trả ứng viên mới.",
+      "Các trạng thái ngoài hành vi NEEDS_INFORMATION do D-003 yêu cầu là phương án contract cần review.",
+      "Khi NEEDS_INFORMATION, không lộ mã HS ứng viên qua questions, reason, issues, limitations hoặc trường response công khai khác."
+    ]
+  },
+  "Question": {
+    "questionId": "string",
+    "field": "string; ví dụ composition.remainingComponents",
+    "prompt": "string",
+    "answerType": "text | number | choice | component_list",
+    "unit": "string | null",
+    "options": "array | null; danh mục cần review",
+    "reason": "string; thuộc tính ảnh hưởng điều kiện nào",
+    "evidenceRefs": "array",
+    "allowUnknown": "boolean; unknown không đáp ứng sufficiency"
+  },
+  "Issue": {
+    "code": "string",
+    "message": "string",
+    "field": "string | null",
+    "sourceRecordId": "string | null",
+    "evidenceRefs": "array",
+    "retryable": "boolean | null"
+  },
+  "SourceResult": {
+    "sourceRecordId": "Định danh từ bộ fileSha256, sheet, row; không dùng riêng HS",
+    "sourceRecords": "Các dòng và ngữ cảnh nguồn có provenance; không gộp dòng trùng mã để chọn thuế",
+    "reviewStatus": "VALIDATED_LEXICAL | NEEDS_SOURCE_REVIEW; không là kết luận pháp lý",
+    "hsRaw": "string",
+    "hsNormalized": "string | null",
+    "descriptionRawParts": "array gồm raw, provenance và vai trò cha/con",
+    "descriptionComposed": "string; có dấu vết ghép, không làm mất raw",
+    "unitRaw": "string | null",
+    "taxes": "object có đúng tax_01 đến tax_33",
+    "legalReferences": "array; liên kết đúng field/phạm vi, thiếu chứng cứ phải nêu",
+    "provenance": "array<Provenance>",
+    "explanation": "string; giới hạn của nguồn và điều kiện áp dụng được giữ"
+  },
+  "Candidate": {
+    "sourceResult": "SourceResult; per-source-row key được giữ",
+    "matched": "array thuộc tính khớp có bằng chứng",
+    "missing": "array; không được chứa thuộc tính quyết định còn thiếu tại bước trả ứng viên",
+    "conflicting": "array điều kiện không phù hợp có bằng chứng; không đồng nhất với dữ kiện chưa biết",
+    "explanation": "string",
+    "similarity": {
+      "value": null,
+      "scale": null,
+      "methodVersion": null,
+      "approvalStatus": "AWAITING_APPROVAL",
+      "meaning": "Nếu được duyệt, điểm khớp không phải xác suất phân loại đúng"
+    },
+    "orderingAndTopK": "TBD; không tự ấn định là owner-approved"
+  },
+  "Tax": {
+    "fieldId": "tax_01..tax_33",
+    "sourceLabelRaw": "string; giữ nguyên xuống dòng và nhãn RCEPT",
+    "displayLabel": "string; đổi nhãn nếu có phải giữ sourceLabelRaw",
+    "rawValue": "string; ô trống giữ chuỗi rỗng",
+    "normalizedValue": "giá trị chuẩn hóa có chứng cứ | null",
+    "normalization": "phép chuyển đổi và bằng chứng | null; không diễn giải từ lexical đơn thuần",
+    "rateType": "percent | absolute | conditional | unknown",
+    "availability": "PRESENT | BLANK_IN_SOURCE; blank không có nghĩa miễn hoặc không áp dụng",
+    "conditions": "array điều kiện có căn cứ; chưa biết phải nêu ở issues",
+    "legalRaw": "string | null",
+    "sourceDateRaw": "string | null",
+    "dateKind": "source_declared_effective_date | unknown; bổ sung loại khác chỉ khi có bằng chứng",
+    "effectiveDateRaw": "string | null; không chứng minh hiệu lực hiện hành",
+    "provenance": "array<Provenance>"
+  },
+  "Provenance": {
+    "file": "string",
+    "sha256": "string",
+    "version": "string",
+    "sheet": "string | null",
+    "row": "integer | null",
+    "cell": "string | null",
+    "physicalPage1Based": "integer | null",
+    "printedPageLabel": "string | null",
+    "sourceDateRaw": "string | null",
+    "dateKind": "string | null",
+    "unknownReason": "string | null; không bịa vị trí còn thiếu"
+  },
+  "sourceManifest": {
+    "snapshot": "2026.04.05",
+    "file": "BIEU THUE XNK 2026.04.05.xlsx",
+    "sha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f",
+    "evidenceScope": "Thông tin được cung cấp trong prompt, chưa kiểm tra lại trong tác vụ này",
+    "currentLegalApplicabilityVerified": false,
+    "sheetCount": 39,
+    "taxFieldCount": 33,
+    "taxMappingTupleFields": [
+      "fieldId",
+      "column",
+      "sourceLabelRaw",
+      "sampleRawAtRow8565"
+    ],
+    "taxMapping": [
+      [
+        "tax_01",
+        "K",
+        "NK\nTT",
+        "18"
+      ],
+      [
+        "tax_02",
+        "N",
+        "NK\nưu\nđãi",
+        "12"
+      ],
+      [
+        "tax_03",
+        "Q",
+        "VAT",
+        "8/10"
+      ],
+      [
+        "tax_04",
+        "T",
+        "ACFTA",
+        "5"
+      ],
+      [
+        "tax_05",
+        "W",
+        "ATIGA",
+        "0"
+      ],
+      [
+        "tax_06",
+        "Z",
+        "AJCEP",
+        "5"
+      ],
+      [
+        "tax_07",
+        "AC",
+        "VJEPA",
+        "5"
+      ],
+      [
+        "tax_08",
+        "AF",
+        "AKFTA",
+        "0"
+      ],
+      [
+        "tax_09",
+        "AI",
+        "AANZFTA",
+        "0"
+      ],
+      [
+        "tax_10",
+        "AL",
+        "AIFTA",
+        "5"
+      ],
+      [
+        "tax_11",
+        "AO",
+        "VKFTA",
+        "0"
+      ],
+      [
+        "tax_12",
+        "AR",
+        "VCFTA",
+        "0"
+      ],
+      [
+        "tax_13",
+        "AU",
+        "VN-EAEU",
+        "0"
+      ],
+      [
+        "tax_14",
+        "AX",
+        "CPTPP",
+        "0"
+      ],
+      [
+        "tax_15",
+        "BA",
+        "AHKFTA",
+        "12"
+      ],
+      [
+        "tax_16",
+        "BD",
+        "VNCU",
+        ""
+      ],
+      [
+        "tax_17",
+        "BG",
+        "EVFTA",
+        "0"
+      ],
+      [
+        "tax_18",
+        "BJ",
+        "UKVFTA",
+        "0"
+      ],
+      [
+        "tax_19",
+        "BM",
+        "VN-LAO",
+        "0"
+      ],
+      [
+        "tax_20",
+        "BP",
+        "VN-CAM",
+        ""
+      ],
+      [
+        "tax_21",
+        "BS",
+        "VIFTA",
+        "8.4"
+      ],
+      [
+        "tax_22",
+        "BV",
+        "RCEPT-A",
+        "12"
+      ],
+      [
+        "tax_23",
+        "BW",
+        "RCEPT-B",
+        "12"
+      ],
+      [
+        "tax_24",
+        "BX",
+        "RCEPT-C",
+        "12"
+      ],
+      [
+        "tax_25",
+        "BY",
+        "RCEPT-D",
+        "12"
+      ],
+      [
+        "tax_26",
+        "BZ",
+        "RCEPT-E",
+        "12"
+      ],
+      [
+        "tax_27",
+        "CA",
+        "RCEPT-F",
+        "12"
+      ],
+      [
+        "tax_28",
+        "CG",
+        "TT\nĐB",
+        ""
+      ],
+      [
+        "tax_29",
+        "CJ",
+        "XK",
+        ""
+      ],
+      [
+        "tax_30",
+        "CM",
+        "XK\nCP\nTPP",
+        ""
+      ],
+      [
+        "tax_31",
+        "CP",
+        "XK\nEV",
+        ""
+      ],
+      [
+        "tax_32",
+        "CS",
+        "XK\nUKV",
+        ""
+      ],
+      [
+        "tax_33",
+        "CV",
+        "Thuế BV\nMT",
+        ""
+      ]
+    ],
+    "sampleDescription": {
+      "hsCell": "BT2026!F8565",
+      "hsRaw": "55142300",
+      "inheritedCells": [
+        "BT2026!G8557",
+        "BT2026!G8562",
+        "BT2026!G8565"
+      ],
+      "unitCell": "BT2026!I8565",
+      "unitRaw": "kg/m/m2"
+    },
+    "knownLegalDateBindings": [
+      {
+        "fields": [
+          "tax_01"
+        ],
+        "legalCell": "L8565",
+        "legalRaw": "15/2023/QĐ-TTg",
+        "dateCell": "M8565",
+        "sourceDateRaw": "15/07/2023",
+        "dateKind": "source_declared_effective_date",
+        "effectiveDateRaw": "15/07/2023"
+      },
+      {
+        "fields": [
+          "tax_02"
+        ],
+        "legalCell": "O8565",
+        "legalRaw": "26/2023/NĐ-CP",
+        "dateCell": "P8565",
+        "sourceDateRaw": "15/07/2023",
+        "dateKind": "source_declared_effective_date",
+        "effectiveDateRaw": "15/07/2023"
+      },
+      {
+        "fields": [
+          "tax_03"
+        ],
+        "legalCell": "R8565",
+        "legalRaw": "181/2025/NĐ-CP",
+        "dateCell": "S8565",
+        "sourceDateRaw": "01/07/2025",
+        "dateKind": "source_declared_effective_date",
+        "effectiveDateRaw": "01/07/2025"
+      },
+      {
+        "fields": [
+          "tax_22",
+          "tax_23",
+          "tax_24",
+          "tax_25",
+          "tax_26",
+          "tax_27"
+        ],
+        "legalCell": "CB8565",
+        "legalRaw": "129/2022/NĐ-CP",
+        "dateCell": "CC8565",
+        "sourceDateRaw": "30/12/2022",
+        "dateKind": "unknown",
+        "effectiveDateRaw": null
+      }
+    ],
+    "otherLegalDateBindings": "TBD; không suy từ cột kế bên",
+    "duplicatePolicy": {
+      "duplicate8DigitCodeCount": 78,
+      "prefix": "98",
+      "rowsInDuplicateGroups": 207,
+      "key": [
+        "fileSha256",
+        "sheet",
+        "row"
+      ],
+      "example": {
+        "hs": "98050000",
+        "rows": [
+          19076,
+          19077,
+          19078,
+          19079,
+          19080,
+          19081,
+          19082,
+          19083,
+          19084
+        ]
+      },
+      "mergeOrSelectTaxAutomatically": false
+    },
+    "anomalies": [
+      {
+        "cell": "F19499",
+        "raw": "9849170 ",
+        "normalized": null,
+        "reviewStatus": "NEEDS_SOURCE_REVIEW"
+      },
+      {
+        "cell": "F19501",
+        "raw": "9849170 ",
+        "normalized": null,
+        "reviewStatus": "NEEDS_SOURCE_REVIEW"
+      },
+      {
+        "cell": "F19502",
+        "raw": "9849170 ",
+        "normalized": null,
+        "reviewStatus": "NEEDS_SOURCE_REVIEW"
+      },
+      {
+        "cell": "F19512",
+        "raw": "9849190 ",
+        "normalized": null,
+        "reviewStatus": "NEEDS_SOURCE_REVIEW"
+      }
+    ],
+    "anomalyRules": [
+      "Giữ raw và provenance",
+      "Không pad hoặc chèn chữ số",
+      "Không dùng như ứng viên HS đã chuẩn hóa"
+    ],
+    "limitations": [
+      "SEN chưa có",
+      "Chưa đối chiếu pháp lý toàn bộ 39 sheet",
+      "Dẫn chiếu PDF chưa kiểm tra hết",
+      "PL1!H3/H4 không tự chứng minh áp dụng cho mã hàng",
+      "Sai khác DOCX-L021 phải giữ dấu vết"
+    ]
+  },
+  "browserHistory": {
+    "location": "Trình duyệt đang dùng theo D-002",
+    "adapterProposal": "IndexedDB là một lựa chọn đề xuất, chưa phải owner tech choice",
+    "operations": [
+      "create",
+      "list",
+      "reopen",
+      "delete"
+    ],
+    "serverSessionStore": false,
+    "accountRequired": false,
+    "crossDeviceSyncRequired": false,
+    "recordFieldsProposal": {
+      "localSessionId": "string; chỉ định danh cục bộ",
+      "schemaVersion": "string",
+      "revision": "giá trị phát hiện ghi đè đồng thời, chi tiết TBD",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp",
+      "entries": "array chứa input, response snapshot và phiên bản; loại entry được lưu tùy chính sách",
+      "clientContext": "object | null; phụ thuộc chính sách lưu lượt hỏi/bản nháp"
+    },
+    "operationResultProposal": {
+      "ok": "boolean; chỉ true khi thao tác tương ứng hoàn tất",
+      "persistenceState": "SAVED | NOT_SAVED | DELETED | DELETE_FAILED | READ_FAILED | NOT_FOUND",
+      "errorCode": "string | null",
+      "message": "string | null; thông báo rõ dữ liệu chưa được lưu hoặc không truy cập được"
+    },
+    "retention": "TBD",
+    "saveErrors": "TBD",
+    "saveDraftsAndQuestionTurns": "TBD",
+    "resultVersionAndMigrationPolicy": "TBD",
+    "rules": [
+      "Không báo đã lưu trước khi thao tác ghi hoàn tất.",
+      "Quota, eviction hoặc lỗi store không tạo ra bảo đảm lịch sử bền vững.",
+      "Không báo đã xóa khi thao tác thất bại; không tuyên bố xóa vật lý an toàn.",
+      "Đề xuất reopen bản kết quả đã lưu, không âm thầm thay bằng snapshot mới.",
+      "Không tự xóa dữ liệu có schema chưa đọc được.",
+      "Private browsing và việc xóa dữ liệu trình duyệt không cung cấp bản sao lưu bền vững.",
+      "Phiên đã lưu phải đọc lại được sau reload và sau đóng/mở lại cùng browser/profile/origin khi dữ liệu trình duyệt còn tồn tại; không suy một thời hạn lưu cố định."
+    ]
+  },
+  "descriptionExampleFragment": {
+    "label": "Minh họa contract, chưa phải kết quả chạy hoặc bộ criteria đã duyệt",
+    "inputRaw": "65% polyester, 180 g/m²",
+    "status": "NEEDS_INFORMATION",
+    "questions": [
+      {
+        "questionId": "q_remaining",
+        "field": "composition.remainingComponents",
+        "prompt": "35% còn lại gồm những thành phần nào và tỷ lệ bao nhiêu?",
+        "answerType": "component_list",
+        "unit": "% khối lượng",
+        "reason": "Chưa xác định tổng xơ staple tổng hợp và thành phần pha với bông",
+        "allowUnknown": true
+      },
+      {
+        "questionId": "q_weave",
+        "field": "fabric.weave",
+        "prompt": "Vải có kiểu dệt nào?",
+        "answerType": "text",
+        "unit": null,
+        "reason": "Cần phân biệt vân điểm, vân chéo 3/4 sợi và kiểu dệt khác",
+        "allowUnknown": true
+      },
+      {
+        "questionId": "q_fiber_form",
+        "field": "polyester.fiberForm",
+        "prompt": "Polyester là xơ staple hay dạng khác?",
+        "answerType": "text",
+        "unit": null,
+        "reason": "Mô tả chưa xác nhận dạng xơ",
+        "allowUnknown": true
+      },
+      {
+        "questionId": "q_finish",
+        "field": "fabric.finish",
+        "prompt": "Vải đã nhuộm hay ở trạng thái hoàn tất nào khác?",
+        "answerType": "text",
+        "unit": null,
+        "reason": "Cần xác định trạng thái hoàn tất của vải để đối chiếu điều kiện phân loại.",
+        "allowUnknown": true
+      }
+    ],
+    "exactMatches": [],
+    "candidates": [],
+    "limitations": [
+      "Số/thứ tự câu hỏi chỉ minh họa, không phải topK hoặc quy tắc hỏi đã duyệt",
+      "Không mặc định phần còn lại là bông",
+      "Chưa thể kết luận mã HS từ riêng tỷ lệ polyester và trọng lượng."
+    ]
+  },
+  "runtimeAndAuthority": {
+    "currentMode": "prompt-only",
+    "maxWorkers": 1,
+    "memoryMaxMiB": 1280,
+    "cpuCores": 0.6,
+    "admissionFreeRamGiBMinimum": 1.5,
+    "admissionFreeDiskGiBMinimum": 8,
+    "productCodeToolsEnabled": false,
+    "codeWorkerSetup": "Công việc riêng, cần quyền công cụ và project write scope; không đổi production service/runtime",
+    "commitPermissionInferred": false,
+    "pushPermissionInferred": false,
+    "canDeploy": false
+  },
+  "curation": {
+    "editor": "Parent coordinator after VPS handoff",
+    "changes": [
+      "Preserve /v0.1 namespace already proposed in SRS.",
+      "Record exactMatches and new states as proposed contract extensions, not accepted SRS changes.",
+      "Remove candidate HS from public NEEDS_INFORMATION example fields and add the no-leak invariant.",
+      "Add reload and browser-restart history verification matching AC-35."
+    ],
+    "source_handoff": "evidence/lead-architecture-handoff.json",
+    "requirements_revision_compared": "0.3",
+    "lead_reviewed_v03": false,
+    "owner_accepted": false,
+    "contract_crosswalk": {
+      "exactMatches": "New proposed exact-code result field; SRS v0.3 currently uses a generic candidates envelope. Resolve in technical contract before implementation; no implicit field rename.",
+      "UNSUPPORTED_INPUT": "New proposed state for inputs outside the initial slice; not a legal-validity conclusion or owner input policy.",
+      "CONFLICT": "Withholding candidates and status precedence are engineering proposals; user only decided missing-input ask-first behavior."
+    }
+  }
+}

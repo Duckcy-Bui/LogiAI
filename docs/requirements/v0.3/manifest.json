@@ -1,0 +1,35 @@
+{
+  "revision": "0.3",
+  "status": "DRAFT_REQUIRES_OWNER_REVIEW",
+  "accepted": false,
+  "whole_srs_approved": false,
+  "decisions_only": [
+    "D-002",
+    "D-003"
+  ],
+  "prior_revision": "../v0.2",
+  "validation_scope": "Documents/source pins/mapping/trace/links only; not runtime or product acceptance",
+  "files_sha256": {
+    "BA.md": "dd6410af05858415c2a09e3aadb7aa9622e1283a99ad05eaa853855be9ac7933",
+    "BACKLOG.md": "a6bb20009d904b72ed06c886212ffe568d5414cc614f1c8ba064416e4df1bad0",
+    "EVIDENCE.md": "3ff245e9caea3da1b351bb65ae0f2ca1a55945ed71fb532568c9d2d5b5d61716",
+    "OPEN_QUESTIONS.md": "760654f477686a572bd42bb9972858fa25ef0f58991f7e964a600880d5ea2188",
+    "REVIEW_RESOLUTION.md": "2f99009792426b63ddfac93291255050825a25143d539ffe3ff0ea4e55515565",
+    "SRS.md": "913bad827d3c4f4af52ca2325d815c973ec607cc65c3d40daa85fc8cc90a043f",
+    "TRACEABILITY.csv": "b2c71eede2fc7e0818e5a4101afd8746a904b756927f1821ff63275a3a08c723",
+    "artifact-validation.json": "d09b073391d8fd8f464e0d7647748936999357eb153f0228c7499fc6ed27e078",
+    "evidence/ba-source-evidence.json": "250900ed79e85a74f43f0870d7710a45d4a25de917cd59a1509cc6e2cd838d8d",
+    "evidence/bt2026-inventory.json": "e34e365b5898a737643dab3b666ff0999aafdd1984e2418d41c4cf188ec529b3",
+    "evidence/image2.png": "150aa67a5ebeff41121f6ec82329010d45090a36a0b10cc0d317f41bff2cbe14",
+    "evidence/image7.png": "9ffc082ed5232f82360aad90eaa21378ff164e51921344502f5e4cb8154a25b2",
+    "evidence/lead-review-v01-receipt.json": "978cce6d155717aad03c93deabe41b8ed97097748df232218e66cffe03325d3a",
+    "evidence/lead-review-v01.json": "e0448ef1cfd1858a598efea44b55a90986b2530574703879b65bca46458526e1",
+    "evidence/pdf-5513-5514-context.txt": "a08e61c9a413230492b0897ad71162ce4a9a98e85d0e1bfc62330d9ffadae630",
+    "evidence/pdf-sample-1207-1209.txt": "db82fff01523d0b0d61efd7f5385cedb535de3d63fbc2e705a214ec85d38c549",
+    "evidence/requirements-extracted.txt": "20c2d1269c49a00a86e44b76074de731a5e5696312dd3b4eb99ccea605c543bf",
+    "evidence/source-locations.json": "fd33ee83e7c38fb804d996e71759c5a7ef87cd5a0476346d8e4b94bae0bb1db0",
+    "evidence/source-manifest.json": "11596ea31ed3a1e4f52bff28fea1f41774fba67ad8fb7a98a437b8506adbc21e",
+    "user-decisions-20261020.json": "9ee87633bd5d4df39069caf80f7245014509c3890e173589aa7fffd9a4d4875d",
+    "v02-baseline-pins.json": "b58c85eb0ff256cc32d4a7aa1bb78ea6e25387b5c12f3fd7d97b11731472e99f"
+  }
+}

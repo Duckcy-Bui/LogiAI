@@ -1,0 +1,13 @@
+{
+  "status": "PROPOSAL_NOT_ACCEPTANCE",
+  "source_task": "3aac2659-72ab-45b7-9c05-428f670e7167",
+  "owner_accepted": false,
+  "files_sha256": {
+    "ARCHITECTURE_PROPOSAL.md": "e0db33cde302c7af441f86d2b24bfe8fe8f69a6784cf794f0dba7b0954da9d8d",
+    "CONTRACT_PROPOSAL.json": "5155752e54a26740f3773917ba4840453f9a8afdaa91cdb6cee2ab16128b417a",
+    "IMPLEMENTATION_PLAN.md": "15afc58e25acb6eb3e477d9f2e923f53f81149d4649c1ac736a1220d1d4f0f8e",
+    "REVIEW_NOTES.md": "e7c2dcf2dffcce7e16fda8bf19b3f73196a77280aaf1deca80088ab0f7f2dd8e",
+    "evidence/lead-architecture-handoff.json": "6a865048c675ac06d2410c55bf1245833c103f9cde952ad998639f54614e3f3c",
+    "evidence/lead-architecture-receipt.json": "37aa3c88b7155dceae87f474415c1cfa6532283167cca1c11140821213c91134"
+  }
+}

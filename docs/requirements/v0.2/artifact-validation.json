@@ -1,0 +1,14 @@
+{
+  "scope": "Document consistency and source mapping checks; no implementation AC execution",
+  "status": "PASS",
+  "functional_requirements": 10,
+  "business_rules": 14,
+  "nonfunctional_requirements": 5,
+  "trace_rows": 29,
+  "acceptance_criteria_defined_not_executed": 34,
+  "tax_fields_source_matched": 33,
+  "open_owner_questions": 13,
+  "v01_preserved": true,
+  "owner_accepted": false,
+  "product_code_started": false
+}

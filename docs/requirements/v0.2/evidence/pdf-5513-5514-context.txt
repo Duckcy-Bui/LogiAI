@@ -1,0 +1,116 @@
+       5509.99 - - Loại khác
+Nhóm này bao gồm sợi (trừ chỉ khâu), cho dù là sợi đơn hay sợi xe (folded) thu được từ việc
+kéo sợi thô làm từ xơ staple tổng hợp thuộc nhóm 55.06.
+Tuy nhiên, sợi từ xơ staple tổng hợp không được xếp trong nhóm này nếu chúng được đóng
+gói để bán lẻ (nhóm 55.11) hoặc nếu thuộc phạm vi định nghĩa về dây xe, chão bện,...(nhóm
+56.07) (xem Phần (I) (B) (2) và (3) của Chú giải tổng quát của Phần XI).
+Nhóm này bao gồm sợi đã được xử lý như nêu tại Phần (I) (B) (1) của Chú giải tổng quát
+Phần XI.
+
+55.10 - Sợi (trừ chỉ khâu) từ xơ staple tái tạo, chưa đóng gói để bán lẻ.
+   - Có hàm lượng xơ staple tái tạo chiếm từ 85% trở lên tính theo khối lượng:
+       5510.11 - - Sợi đơn
+       5510.12 - - Sợi xe (folded) hoặc sợi cáp
+   5510.20 - Sợi khác, được pha chủ yếu hoặc duy nhất với lông cừu hoặc lông động vật
+   loại mịn
+   5510.30 - Sợi khác, được pha chủ yếu hoặc duy nhất với bông
+   5510.90 - Sợi khác
+Chú giải chi tiết của nhóm 55.09 được áp dụng, một cách tương tự, với các mặt hàng của
+nhóm này.
+
+55.11 - Sợi (trừ chỉ khâu) từ xơ staple nhân tạo, đã đóng gói để bán lẻ.
+   5511.10 - Từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm từ 85% trở lên tính
+   theo khối lượng
+   5511.20 - Từ xơ staple tổng hợp, có hàm lượng loại xơ này chiếm dưới 85% tính theo
+   khối lượng
+   5511.30 - Từ xơ staple tái tạo
+Nhóm này bao gồm các loại sợi (trừ chỉ khâu) làm từ xơ staple nhân tạo, đã được đóng gói
+để bán lẻ, tức là, ở các dạng và đáp ứng điều kiện nêu tại Phần (I) (B) (3) của Chú giải tổng
+quát Phần XI.
+
+55.12 - Các loại vải dệt thoi từ xơ staple tổng hợp, có hàm lượng loại xơ này
+chiếm từ 85% trở lên tính theo khối lượng.
+   - Có hàm lượng xơ staple polyeste chiếm từ 85% trở lên tính theo khối lượng:
+      5512.11 - - Chưa tẩy trắng hoặc đã tẩy trắng
+      5512.19 - - Loại khác
+   - Có hàm lượng xơ staple bằng acrylic hoặc modacrylic chiếm từ 85% trở lên tính theo
+   khối lượng:
+                                         — 1205 —
+        5512.21 - - Chưa tẩy trắng hoặc đã tẩy trắng
+        5512.29 - - Loại khác
+    - Loại khác:
+        5512.91 - - Chưa tẩy trắng hoặc đã tẩy trắng
+        5512.99 - - Loại khác
+Nhóm này bao gồm các loại vải dệt (được định nghĩa trong Phần (I) (C) của Chú giải tổng
+quát của Phần XI) có tỷ trọng xơ staple tổng hợp từ 85% trở lên. Loại vải này rất đa dạng,
+được dùng trong may mặc quần áo, rèm hoặc vải dệt trang trí và vải trải bàn, chăn, khăn
+tắm,... v.v.
+Băng, đã tẩm thuốc hoặc đã đóng gói để bán lẻ thì bị loại trừ (nhóm 30.05).
+
+55.13 - Vải dệt thoi bằng xơ staple tổng hợp, có hàm lượng loại xơ này chiếm
+dưới 85% tính theo khối lượng, pha chủ yếu hoặc pha duy nhất với bông,
+định lượng không quá 170 g/m2.
+    - Chưa tẩy trắng hoặc đã tẩy trắng:
+        5513.11 - - Từ xơ staple polyeste, dệt vân điểm
+        5513.12 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+        xơ staple polyeste
+        5513.13 - - Vải dệt thoi khác từ xơ staple polyeste
+       5513.19 - - Vải dệt thoi khác
+    - Đã nhuộm:
+        5513.21 - - Từ xơ staple polyeste, dệt vân điểm
+        5513.23 - - Vải dệt thoi khác từ xơ staple polyeste
+        5513.29 - - Vải dệt thoi khác
+    - Từ các sợi có các màu khác nhau:
+       5513.31 - - Từ xơ staple polyeste, dệt vân điểm
+       5513.39 - - Vải dệt thoi khác
+    - Đã in:
+       5513.41 - - Từ xơ staple polyeste, dệt vân điểm
+       5513.49 - - Vải dệt thoi khác
+Nhóm này bao gồm các loại vải dệt thoi được định nghĩa trong Phần (I) (C) của Chú giải
+tổng quát Phần XI.
+Nhóm này bao gồm các loại vải trên nếu chúng được phân loại như vải làm từ xơ staple tổng
+hợp bằng cách áp dụng Chú giải 2 của Phần XI (xem Phần (I) (A) của Chú giải tổng quát của
+Phần XI) và nếu chúng đáp ứng được các tiêu chuẩn kỹ thuật sau:
+    (a) Có tỷ trọng xơ staple tổng hợp dưới 85%;
+
+                                          — 1206 —
+   (b) Được pha chủ yếu hoặc pha duy nhất với bông;
+   (c) Trọng lượng không vượt quá 170g/m2.
+Băng, đã tẩm thuốc hoặc đã đóng gói để bán lẻ thì bị loại trừ (nhóm 30.05).
+
+55.14 - Vải dệt thoi bằng xơ staple tổng hợp, có hàm lượng loại xơ này chiếm
+dưới 85% tính theo khối lượng, pha chủ yếu hoặc pha duy nhất với bông,
+định lượng trên 170 g/m2.
+   - Chưa tẩy trắng hoặc đã tẩy trắng:
+      5514.11 - - Từ xơ staple polyeste, dệt vân điểm
+      5514.12 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+      xơ staple polyeste
+      5514.19 - - Vải dệt thoi khác
+   - Đã nhuộm:
+       5514.21 - - Từ xơ staple polyeste, dệt vân điểm
+       5514.22 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+       xơ staple polyeste
+      5514.23 - - Vải dệt thoi khác làm từ xơ staple polyeste
+      5514.29 - - Vải dệt thoi khác
+      5514.30 - - Từ các sợi có các màu khác nhau
+   - Đã in:
+       5514.41 - - Từ xơ staple polyeste, dệt vân điểm
+       5514.42 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+       xơ staple polyeste
+       5514.43 - - Vải dệt thoi khác từ xơ staple polyeste
+       5514.49 - - Vải dệt thoi khác
+Chú giải chi tiết của nhóm 55.13 được áp dụng, một cách tương tự, cho các mặt hàng thuộc
+nhóm này.
+
+55.15 - Các loại vải dệt thoi khác từ xơ staple tổng hợp.
+   - Từ xơ staple polyeste:
+       5515.11 - - Pha chủ yếu hoặc pha duy nhất với xơ staple viscose rayon
+       5515.12 - - Pha chủ yếu hoặc pha duy nhất với sợi filament nhân tạo
+       5515.13 - - Pha chủ yếu hoặc pha duy nhất với lông cừu hoặc lông động vật loại mịn
+       5515.19 - - Loại khác
+   - Từ xơ staple bằng acrylic hoặc modacrylic:
+       5515.21 - - Pha chủ yếu hoặc pha duy nhất với sợi filament nhân tạo
+       5515.22 - - Pha chủ yếu hoặc pha duy nhất với lông cừu hoặc lông động vật loại mịn
+
+                                         — 1207 —
+

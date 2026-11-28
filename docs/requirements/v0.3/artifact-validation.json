@@ -1,0 +1,141 @@
+{
+  "revision": "0.3",
+  "generated_utc": "2026-10-20T03:53:20.686033+00:00",
+  "scope": "Document consistency, exact user-decision scope, inherited evidence/source hashes, mapping raw values and Markdown relative-link existence only; no implementation AC execution or new legal applicability verification",
+  "status": "DOCUMENT_CHECKS_PASS",
+  "functional_requirements": 10,
+  "business_rules": 15,
+  "nonfunctional_requirements": 5,
+  "requirements_total": 30,
+  "trace_rows": 30,
+  "acceptance_criteria_defined_not_executed": 38,
+  "runtime_acceptance_criteria_executed": 0,
+  "new_requirement_ids": [
+    "BR-15"
+  ],
+  "new_acceptance_ids": [
+    "AC-35",
+    "AC-36",
+    "AC-37",
+    "AC-38"
+  ],
+  "existing_requirement_ids_preserved": 29,
+  "existing_acceptance_ids_preserved": 34,
+  "all_requirements_and_acs_traced": true,
+  "tax_fields_source_matched": 33,
+  "tax_mapping_raw_header_column_cell_exact": true,
+  "raw_empty_representation": "Source sample_value empty string/None maps to SRS ∅; zero remains raw 0",
+  "tax_mapping_section_unchanged_from_v02": true,
+  "open_owner_questions": 13,
+  "fully_open_questions": 10,
+  "partially_resolved_questions": [
+    "Q-02",
+    "Q-04",
+    "Q-12"
+  ],
+  "fully_resolved_questions": 0,
+  "v02_preserved": true,
+  "v02_files_rechecked": 20,
+  "v02_manifest_verified": true,
+  "inherited_evidence_files_byte_identical": 11,
+  "source_originals_fresh_bytes_sha256_rechecked": [
+    {
+      "file": "Mô tả web Start up.docx",
+      "bytes": 3668292,
+      "sha256": "d7bddb8456349f78bc87f8ef57aa7f65d28241deeac3b03812e614151e7e41ee"
+    },
+    {
+      "file": "BIEU THUE XNK 2026.04.05.xlsx",
+      "bytes": 32271537,
+      "sha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f"
+    },
+    {
+      "file": "Chu giai HS 2022 Toan tap (HQKV8).pdf",
+      "bytes": 24128370,
+      "sha256": "3bd486891891a0095bee18bfe12257cffc8007e56cf6aa836e2e95a0047192b5"
+    }
+  ],
+  "markdown_relative_links_checked": 15,
+  "markdown_relative_links": [
+    {
+      "file": "BA.md",
+      "target": "user-decisions-20261020.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/source-manifest.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/source-locations.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/bt2026-inventory.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/ba-source-evidence.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/pdf-5513-5514-context.txt"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/pdf-sample-1207-1209.txt"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "user-decisions-20261020.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "v02-baseline-pins.json"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/image2.png"
+    },
+    {
+      "file": "EVIDENCE.md",
+      "target": "evidence/image7.png"
+    },
+    {
+      "file": "OPEN_QUESTIONS.md",
+      "target": "user-decisions-20261020.json"
+    },
+    {
+      "file": "REVIEW_RESOLUTION.md",
+      "target": "evidence/lead-review-v01.json"
+    },
+    {
+      "file": "REVIEW_RESOLUTION.md",
+      "target": "user-decisions-20261020.json"
+    },
+    {
+      "file": "SRS.md",
+      "target": "user-decisions-20261020.json"
+    }
+  ],
+  "root_decision_register_relative_path_exists": true,
+  "root_decision_aliases": {
+    "UD-20261020-01": "D-002",
+    "UD-20261020-02": "D-003"
+  },
+  "decision_quote_exact": true,
+  "inherited_review_rows_unchanged": 6,
+  "inherited_docx_source_rows_unchanged": 24,
+  "orphan_infrastructure_citation_removed_from_FR09": true,
+  "owner_accepted": false,
+  "whole_srs_approved": false,
+  "prior_lead_review_applies_to_v03": false,
+  "product_code_started_by_this_revision": false,
+  "runtime_or_qa_security_production_acceptance": false,
+  "unverified_or_out_of_scope": [
+    "Application behavior and AC-01 through AC-38 runtime execution",
+    "Full 39-sheet/PDF interpretation and legal-current applicability",
+    "Unanswered product/security/retention/storage/scoring/ranking/conflict decisions",
+    "Independent review of v0.3"
+  ]
+}

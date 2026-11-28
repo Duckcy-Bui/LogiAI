@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang='vi'>
+<head>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>LogiAI · Tra mã HS</title>
+<link rel='stylesheet' href='/assets/styles.css'><script type='module' src='/assets/app.js'></script>
+</head>
+<body>
+<a class='skip' href='#main'>Bỏ qua đến nội dung chính</a>
+<div class='layout'>
+<aside id='sidebar' class='sidebar' aria-label='Lịch sử tra cứu'>
+<div class='brand'><span class='mark'>Logi<b>AI</b></span><button id='closeMenu' class='btn ghost small menu' type='button'>Đóng</button></div>
+<button id='newSession' class='btn primary' type='button'>+ Phiên mới</button>
+<div class='hist-head'><h2>Lịch sử</h2><span class='badge local'>Chỉ trên trình duyệt này</span></div>
+<p id='histMsg' class='hist-msg' role='status' aria-live='polite'></p>
+<ul id='histList' class='hist-list'></ul>
+<button id='clearAll' class='btn ghost small' type='button'>Xoá toàn bộ lịch sử</button>
+<p class='fine'>Lịch sử chỉ lưu trong trình duyệt hiện tại. Không có tài khoản, không đồng bộ và không sao lưu. Xoá dữ liệu trình duyệt sẽ làm mất lịch sử.</p>
+</aside>
+<div class='content'>
+<header class='topbar'>
+<button id='menuBtn' class='btn ghost small menu' type='button' aria-controls='sidebar' aria-expanded='false'>☰ Lịch sử</button>
+<span class='top-title'>Tra cứu mã HS</span>
+<span id='saved' class='saved' role='status' aria-live='polite'></span><span id='snapBadge' class='badge'>Đang tải nguồn…</span>
+</header>
+<main id='main' tabindex='-1'>
+<section class='hero'><h1>Tra mã HS, rõ từng căn cứ.</h1>
+<p>Tra chính xác theo mã HS 8 chữ số. Mỗi kết quả có mô tả, đơn vị, 33 trường thuế và ô gốc trong bảng biểu thuế.</p></section>
+<section class='card search' aria-label='Tra cứu'>
+<div class='tabs' role='tablist' aria-label='Chế độ tra cứu'>
+<button class='tab active' type='button' role='tab' aria-selected='true'>Theo mã HS</button>
+<button class='tab' type='button' role='tab' aria-selected='false' disabled aria-describedby='descNote'>Theo mô tả · sắp có</button></div>
+<p id='descNote' class='fine'>Phiên bản này chưa hỗ trợ tra theo mô tả hàng hoá. Hiện chỉ tra được mã chính xác.</p>
+<form id='form' novalidate><label for='code' class='sr'>Mã HS</label>
+<div class='row'><input id='code' name='code' type='text' autocomplete='off' spellcheck='false' placeholder='5514.23.00' aria-describedby='codeHint'><button class='btn primary' type='submit'>Tra cứu</button></div>
+<p id='codeHint' class='fine'>Nhập đúng 8 chữ số (55142300) hoặc dạng 5514.23.00. Hệ thống không tự cắt khoảng trắng, không đệm và không sửa chữ số.</p></form>
+<div class='chips'><span class='fine'>Ví dụ:</span><button class='chip' type='button' data-example='5514.23.00'>5514.23.00</button></div>
+</section>
+<p id='status' class='status' role='status' aria-live='polite'></p>
+<div id='error' class='error' role='alert' hidden></div>
+<section id='empty' class='card empty'><h2>Bắt đầu tra cứu</h2>
+<ol><li>Nhập mã HS 8 chữ số hoặc dạng 4.2.2. Bạn cũng có thể bấm ví dụ 5514.23.00.</li>
+<li>Bấm “Tra cứu” để lấy các dòng khớp chính xác trong snapshot nguồn.</li>
+<li>Xem mô tả, đơn vị và 33 trường thuế. Mở “Nguồn” ở từng dòng để xem cột, ô và căn cứ gốc.</li>
+<li>Kết quả tra thành công được lưu vào lịch sử trên trình duyệt này.</li></ol>
+<p class='fine'>Dữ liệu là snapshot nguồn, không phải xác nhận pháp lý hiện hành.</p></section>
+<section id='result' class='result' aria-label='Kết quả tra cứu' hidden></section>
+<section class='card' aria-labelledby='srcTitle'><h2 id='srcTitle'>Nguồn dữ liệu</h2>
+<div id='sourceBody' class='fine'>Đang tải thông tin nguồn…</div></section>
+</main>
+</div>
+</div>
+</body>
+</html>

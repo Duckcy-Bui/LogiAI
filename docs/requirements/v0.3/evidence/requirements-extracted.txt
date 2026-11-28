@@ -1,0 +1,24 @@
+Chú giải HS code 202: Chu giai HS 2022 Toan tap (HQKV8).pdf
+Chú giải SEN: (gửi file sau)
+→ Đây là 2 bộ cơ sở dữ liệu để giải thích mã HS code cùng 1 số thông tin khi trả kết quả 
+Biểu thuế xuất nhập khẩu 2026: BIEU THUE XNK 2026.04.05.xlsx
+→ Đây là cơ sở dữ liệu để đưa ra kết quả chính
+Giao diện tra cứu:
+Tính năng 1: Lưu lịch sử tra cứu và tạo phiên tra cứu mới, xóa phiên tra cứu cũ
+Tính năng 2: Nhập mô tả hàng hóa hoặc nhập mã HS code để tra cứu thông tin
+Note: Nhập mô tả hàng hóa thì sẽ hiện ra HS code kèm thông tin liên quan còn nhập mã HS code thì ra thông tin của mã HS code đấy luôn. Tức là đối với 1 mã HS code sẽ có mô tả hàng hóa của loại hàng đấy, nhưng khi làm ngược lại nhập mô tả thì chưa chắc người dùng đã nhập đầy đủ, chính xác mô tả loại hàng đấy của mã HS code đấy nên khi nhập càng ít mô tả hàng thì sẽ đề xuất ra các khả năng mã HS code có thể đúng kèm theo thông tin của các mã HS đấy. Còn khi nhập mã HS code thì chỉ cần đưa ra thông tin của mã HS đấy thôi
+Nhập mô tả hàng sẽ ra 3 trường thông tin, tạm thời làm 2 trường thông tin đầu trước đã
+Thay đổi mô tả hàng thành: Vải dệt thoi, thành phần 65% xơ staple polyester đã nhuộm, định lượng 180g/m2  (mô tả trên web cũ đang bị sai) 
+Trường thông tin 1:
+Mã HS code: 5514.23.00 kèm theo % trùng khớp giữa mô tả hàng mà người dùng nhập so với mô tả chuẩn của mã HS code đã đề xuất
+Nội dung mô tả hàng của mã HS code 5514.23.00: “Vải dệt thoi bằng xơ….” trong chú giải HS → cái chữ màu xanh là mô tả chung của nhóm 5514 + đặc điểm của nhóm 5514.23 thì sẽ ra mô tả hàng của HS code này, nói tóm lại trong các file có thông tin gì của mã HS code này thì sẽ tổng hợp hết vào đây, cái này giống như khái niệm của mã HS
+Đơn vị tính: kg/m/m2. Trong biểu thuế có
+Giải thích tại sao mã này lại phù hợp, tại sao web lại đề xuất mã này dựa theo mô tả hàng hóa của người dùng nhập (cái phần chữ khung màu vàng ấy)
+Trường thông tin 2: 
+Trường thông tin này chỉ liên quan đến biểu thuế thôi BIEU THUE XNK 2026.04.05.xlsx 
+Các mức thuế đối với mã HS code đấy
+Đây là giao diện kết quả của web
+Đây là dữ liệu của biểu thuế, tương ứng với mã HS 56142300, các cột màu nâu và cam là các mức thuế %, lấy hết mức thuế từ cột 1 đến cột 33 trong biểu thuế (Thuế BV MT)  nhé, trước chỉ làm đến cột 21 thôi. 
+Căn cứ pháp lý
+Đây là giao diện kết quả của web
+Trong file biểu thuế, từ trang tính PL1 đến hết, có câu “Kèm theo nghị định số 174/….”, thì căn cứ pháp lý sẽ là Nghị định 174/… - Danh mục hàng hóa, dịch vụ… (tên của cái trang tính đấy) - Chương 55 (vì 2 số đầu của mã HS code 55142300 là số 55 tức là thuộc chương 55)

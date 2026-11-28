@@ -1,0 +1,90 @@
+   (b) Được pha chủ yếu hoặc pha duy nhất với bông;
+   (c) Trọng lượng không vượt quá 170g/m2.
+Băng, đã tẩm thuốc hoặc đã đóng gói để bán lẻ thì bị loại trừ (nhóm 30.05).
+
+55.14 - Vải dệt thoi bằng xơ staple tổng hợp, có hàm lượng loại xơ này chiếm
+dưới 85% tính theo khối lượng, pha chủ yếu hoặc pha duy nhất với bông,
+định lượng trên 170 g/m2.
+   - Chưa tẩy trắng hoặc đã tẩy trắng:
+      5514.11 - - Từ xơ staple polyeste, dệt vân điểm
+      5514.12 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+      xơ staple polyeste
+      5514.19 - - Vải dệt thoi khác
+   - Đã nhuộm:
+       5514.21 - - Từ xơ staple polyeste, dệt vân điểm
+       5514.22 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+       xơ staple polyeste
+      5514.23 - - Vải dệt thoi khác làm từ xơ staple polyeste
+      5514.29 - - Vải dệt thoi khác
+      5514.30 - - Từ các sợi có các màu khác nhau
+   - Đã in:
+       5514.41 - - Từ xơ staple polyeste, dệt vân điểm
+       5514.42 - - Vải vân chéo 3 sợi hoặc vân chéo 4 sợi, kể cả vải vân chéo chữ nhân, từ
+       xơ staple polyeste
+       5514.43 - - Vải dệt thoi khác từ xơ staple polyeste
+       5514.49 - - Vải dệt thoi khác
+Chú giải chi tiết của nhóm 55.13 được áp dụng, một cách tương tự, cho các mặt hàng thuộc
+nhóm này.
+
+55.15 - Các loại vải dệt thoi khác từ xơ staple tổng hợp.
+   - Từ xơ staple polyeste:
+       5515.11 - - Pha chủ yếu hoặc pha duy nhất với xơ staple viscose rayon
+       5515.12 - - Pha chủ yếu hoặc pha duy nhất với sợi filament nhân tạo
+       5515.13 - - Pha chủ yếu hoặc pha duy nhất với lông cừu hoặc lông động vật loại mịn
+       5515.19 - - Loại khác
+   - Từ xơ staple bằng acrylic hoặc modacrylic:
+       5515.21 - - Pha chủ yếu hoặc pha duy nhất với sợi filament nhân tạo
+       5515.22 - - Pha chủ yếu hoặc pha duy nhất với lông cừu hoặc lông động vật loại mịn
+
+                                         — 1207 —
+      5515.29 - - Loại khác
+   - Vải dệt thoi khác:
+       5515.91 - - Pha chủ yếu hoặc pha duy nhất với sợi filament nhân tạo
+       5515.99 - - Loại khác
+Nhóm này bao gồm vải dệt thoi (được định nghĩa trong Phần (I) (C) của Chú giải tổng quát
+Phần XI) được làm bằng sợi từ xơ staple tổng hợp. Tuy nhiên, cần chú ý rằng nhóm này chỉ
+bao gồm vải dệt thoi đã được pha như định nghĩa tại Chú giải 2 của Phần XI, trừ những loại
+được nêu trong các nhóm trước của Chương này hoặc được chi tiết trong phần hai của Phần
+XI (thường thuộc Chương 58 và Chương 59).
+Băng, đã tẩm thuốc hay đã đóng gói để bán lẻ bị loại trừ (nhóm 30.05).
+
+55.16 - Vải dệt thoi từ xơ staple tái tạo.
+   - Có hàm lượng xơ staple tái tạo chiếm từ 85% trở lên tính theo khối lượng:
+      5516.11 - - Chưa tẩy trắng hoặc đã tẩy trắng
+      5516.12 - - Đã nhuộm
+      5516.13 - - Từ các sợi có các màu khác nhau
+      5516.14 - - Đã in
+   - Có hàm lượng xơ staple tái tạo chiếm dưới 85% tính theo khối lượng, được pha chủ yếu
+   hoặc pha duy nhất với sợi filament nhân tạo:
+      5516.21 - - Chưa tẩy trắng hoặc đã tẩy trắng
+      5516.22 - - Đã nhuộm
+      5516.23 - - Từ các sợi có các màu khác nhau
+      5516.24 - - Đã in
+   - Có hàm lượng xơ staple tái tạo chiếm dưới 85% tính theo khối lượng, được pha chủ yếu
+   hoặc pha duy nhất với lông cừu hoặc lông động vật loại mịn:
+       5516.31 - - Chưa tẩy trắng hoặc đã tẩy trắng
+       5516.32 - - Đã nhuộm
+       5516.33 - - Từ các sợi có các màu khác nhau
+      5516.34 - - Đã in
+   - Có hàm lượng xơ staple tái tạo chiếm dưới 85% tính theo khối lượng, được pha chủ yếu
+   hoặc pha duy nhất với bông:
+       5516.41 - - Chưa tẩy trắng hoặc đã tẩy trắng
+       5516.42 - - Đã nhuộm
+       5516.43 - - Từ các sợi có các màu khác nhau
+       5516.44 - - Đã in
+   - Loại khác:
+       5516.91 - - Chưa tẩy trắng hoặc đã tẩy trắng
+                                        — 1208 —
+       5516.92 - - Đã nhuộm
+       5516.93 - - Từ các sợi có các màu khác nhau
+     5516.94 - - Đã in
+Nhóm này bao gồm vải dệt thoi (được định nghĩa trong Phần (I) (C) của Chú giải tổng quát
+cho Phần XI) được làm bằng sợi từ xơ staple tái tạo. Loại vải này rất đa dạng, được dùng
+trong may mặc quần áo, rèm hoặc vải dệt trang trí và vải trải bàn, chăn, khăn tắm,... v.v.
+Băng, đã tẩm thuốc hay đã đóng gói để bán lẻ thì bị loại trừ (nhóm 30.05).
+
+
+
+
+                                         — 1209 —
+
